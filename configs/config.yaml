@@ -494,6 +494,8 @@ training_experiment:   # continued masked-LM training of released models with in
   prior_checks:   # script 41: head reselected per checkpoint, and how much the maps follow the pairing prior (models.ernie_rna)
     model: ernie_rna
     readouts: [primary, apc_off]          # the readouts script 29 analyses for this model
+  head_reselection:   # script 43: the readout head chosen again at every checkpoint (RiNALMo micro and mega, RNA-FM; ERNIE-RNA is script 41)
+    readouts: [primary]
   dose:   # script 40: F1 gain against dose across checkpoints, next to the observational slope (script 19)
     pretraining_epochs: 6                 # RiNALMo: six epochs, one sequence per 70% cluster each (Penic et al. 2025, SI Fig. S2)
     cluster_table: 21_cluster_counts_rinalmo.tsv   # clusters among each test sequence's corpus homologs (script 21)
