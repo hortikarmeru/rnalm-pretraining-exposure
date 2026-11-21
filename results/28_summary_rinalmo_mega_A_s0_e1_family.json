@@ -1,0 +1,9 @@
+{
+  "model": "rinalmo_mega",
+  "checkpoint": "A_s0_e1_family",
+  "sequences": 2226,
+  "mean_f1": {
+    "incidental_dose": 0.5914550643127433,
+    "zero_dose": 0.3441210470664234
+  }
+}

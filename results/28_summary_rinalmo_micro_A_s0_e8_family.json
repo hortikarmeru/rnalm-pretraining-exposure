@@ -1,0 +1,9 @@
+{
+  "model": "rinalmo_micro",
+  "checkpoint": "A_s0_e8_family",
+  "sequences": 2226,
+  "mean_f1": {
+    "incidental_dose": 0.3617150578132286,
+    "zero_dose": 0.22332224045011273
+  }
+}

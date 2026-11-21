@@ -1,0 +1,9 @@
+{
+  "model": "rna_fm",
+  "checkpoint": "B_s0_e8_family",
+  "sequences": 2226,
+  "mean_f1": {
+    "incidental_dose": 0.4053456990275026,
+    "zero_dose": 0.3070526364200903
+  }
+}

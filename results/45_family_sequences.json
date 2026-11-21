@@ -1,0 +1,14 @@
+{
+  "members": 2226,
+  "by_group_and_set": {
+    "zero_dose": {
+      "B": 1018,
+      "A": 562
+    },
+    "incidental_dose": {
+      "B": 488,
+      "A": 158
+    }
+  },
+  "families_with_zero_dose": 36
+}

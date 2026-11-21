@@ -1,0 +1,9 @@
+{
+  "model": "ernie_rna",
+  "checkpoint": "B_s0_e8_family",
+  "sequences": 2226,
+  "mean_f1": {
+    "incidental_dose": 0.2860624892623148,
+    "zero_dose": 0.24978802210707893
+  }
+}
