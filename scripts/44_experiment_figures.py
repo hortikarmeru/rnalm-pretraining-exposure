@@ -3,9 +3,9 @@
 Usage: python scripts/44_experiment_figures.py   (environment-extra.yml)
 
 Writes to paths.figures_dir, each as .png and .pdf:
-  training_effect     a: own-set minus other-set F1 by injected epoch (script 29), 95% CI, with the own-set and
+  training_effect     b: own-set minus other-set F1 by injected epoch (script 29), 95% CI, with the own-set and
                       other-set models against the replay-only model (seed 0, script 40) as open markers;
-                      top axis: RiNALMo's median dose multiple. b: per-pair estimate at the last epoch
+                      top axis: RiNALMo's median dose multiple. c: per-pair estimate at the last epoch
                       (own minus other per sequence, mean over seeds, family mean, the two sides of a pair
                       weighted equally, as script 29)
   training_dose       a: gain against mean times-seen dose per checkpoint (RiNALMo, script 40) with the
@@ -16,9 +16,9 @@ Writes to paths.figures_dir, each as .png and .pdf:
   recovery            a: masked-letter loss, unseen minus seen (script 32); b: by identity of the unseen
                       sequence's closest corpus hit; c: by RiNALMo cluster size (script 33); d: exact-span rate
                       seen and unseen by span length (script 36)
-  ernie_rna_prior     ERNIE-RNA (script 41): precision, recall and F1 of the frozen head by epoch (family means;
-                      own-set, other-set and replay-only models), primary and APC-off, and the pairing-prior
-                      correlation
+  ernie_rna_prior     ERNIE-RNA (script 41): own-set minus other-set precision, recall and F1 of the frozen head by
+                      epoch, primary (a) and APC off (b), 95% CI; c: correlation of the frozen head's map with the
+                      pairing prior by checkpoint (mean over families; own-set, other-set and replay-only models)
 """
 import json
 from collections import defaultdict
@@ -99,7 +99,7 @@ def main():
     ax.plot([], [], "^", mfc="none", color="0.3", label="own set minus replay only")
     ax.plot([], [], "v", mfc="none", color="0.3", label="other set minus replay only")
     ax.legend(fontsize=7, frameon=False, loc="upper left")
-    ax.set_title("a", loc="left", fontweight="bold")
+    ax.set_title("b", loc="left", fontweight="bold")   # panel a of the paper figure is the design schematic
     for j, (k, lab) in enumerate(TRAINED.items()):
         g = per_sequence_gain(results, k, eval_rows, seeds, last)
         fam = defaultdict(list)
@@ -117,7 +117,7 @@ def main():
     bx.set_xticks(range(len(TRAINED)))
     bx.set_xticklabels(list(TRAINED.values()), fontsize=8)
     bx.set_ylabel(f"F1, own minus other, per pair (epoch {last})")
-    bx.set_title("b", loc="left", fontweight="bold")
+    bx.set_title("c", loc="left", fontweight="bold")
     save(fig, figures, "training_effect")
 
     # training_dose
@@ -223,17 +223,20 @@ def main():
     # ernie_rna_prior
     p41 = json.loads((results / "41_prior_checks.json").read_text())
     fig, axes = plt.subplots(1, 3, figsize=(14, 4.2), layout="constrained")
+    for a, readout, letter in ((axes[0], "primary", "a"), (axes[1], "apc_off", "b")):
+        for o, (measure, color) in zip((-0.12, 0, 0.12), (("precision", "#3182bd"), ("recall", "#e6550d"),
+                                                          ("f1_frozen", "k"))):
+            for i, e in enumerate(epochs):
+                errbar(a, i + o, p41["own_minus_other"][f"{measure}_{readout}"][str(e)], fmt="o", color=color, ms=4,
+                       capsize=2, label=measure.replace("_frozen", "").replace("f1", "F1") if i == 0 else None)
+        a.axhline(0, color="0.6", lw=0.8)
+        a.set_xticks(range(len(epochs)))
+        a.set_xticklabels([str(e) for e in epochs])
+        a.set_xlabel("Injected epochs")
+        a.set_title(f"{letter}  {'primary' if readout == 'primary' else 'APC off'}", loc="left", fontweight="bold")
+    axes[0].set_ylabel("Own set minus other set")
+    axes[0].legend(fontsize=7, frameon=False)
     xs = [0, *epochs]
-    for a, readout in zip(axes[:2], ("primary", "apc_off")):
-        for measure, color in (("precision", "#3182bd"), ("recall", "#e6550d"), ("f1_frozen", "k")):
-            lv = p41["levels"][f"{measure}_{readout}"]
-            for arm, ls in (("own", "-"), ("other", "--"), ("replay_only", ":")):
-                a.plot(xs, [lv["released"], *(lv[str(e)][arm] for e in epochs)], ls, marker="o", ms=3, color=color,
-                       label=f"{measure.replace('_frozen', '')}, {arm.replace('_', '-')}")
-        a.set_xlabel("Injected epochs (0 = released)")
-        a.set_title(f"{'a' if readout == 'primary' else 'b'}  {readout.replace('_', ' ')}", loc="left", fontweight="bold")
-    axes[0].set_ylabel("Mean over families")
-    axes[0].legend(fontsize=6, frameon=False, ncol=1)
     lv = p41["levels"]["prior_r"]
     for arm, ls in (("own", "-"), ("other", "--"), ("replay_only", ":")):
         axes[2].plot(xs, [lv["released"], *(lv[str(e)][arm] for e in epochs)], ls, marker="o", ms=3, color="#31a354",
@@ -243,7 +246,6 @@ def main():
     axes[2].legend(fontsize=7, frameon=False)
     axes[2].set_title("c", loc="left", fontweight="bold")
     save(fig, figures, "ernie_rna_prior")
-
 
 if __name__ == "__main__":
     main()
