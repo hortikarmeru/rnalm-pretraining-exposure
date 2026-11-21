@@ -24,6 +24,7 @@ import json
 from collections import defaultdict
 
 import matplotlib
+import matplotlib.ticker
 import numpy as np
 
 matplotlib.use("Agg")
@@ -78,7 +79,7 @@ def main():
     t39 = {k: json.loads((results / f"39_probe_analysis_{k}.json").read_text()) for k in TRAINED}
 
     # training_effect
-    fig, (ax, bx) = plt.subplots(1, 2, figsize=(11, 4.2), gridspec_kw={"width_ratios": [1.3, 1]})
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(11, 4.2), gridspec_kw={"width_ratios": [1.3, 1]}, layout="constrained")
     off = np.linspace(-0.12, 0.12, len(TRAINED))
     for o, (k, lab) in zip(off, TRAINED.items()):
         for i, e in enumerate(epochs):
@@ -120,7 +121,7 @@ def main():
     save(fig, figures, "training_effect")
 
     # training_dose
-    fig, (ax, bx, cx) = plt.subplots(1, 3, figsize=(14, 4.2))
+    fig, (ax, bx, cx) = plt.subplots(1, 3, figsize=(15, 4.4), layout="constrained")
     for k in ("rinalmo_micro", "rinalmo_mega"):
         pc = t40[k]["per_checkpoint"]
         xs = [pc[str(e)]["mean_dose_times_seen"] for e in epochs]
@@ -145,7 +146,7 @@ def main():
     bx.set_xticklabels([f"{v}\n(e{epochs[0]}, e{last})" for v in TRAINED.values()], fontsize=7)
     bx.plot([], [], "o", color="0.3", label="frozen head")
     bx.plot([], [], "s", mfc="none", color="0.3", label="probe on every head")
-    bx.legend(fontsize=7, frameon=False)
+    bx.legend(fontsize=7, frameon=False, loc="upper right")
     bx.set_ylabel("F1, own minus other")
     bx.set_title("b", loc="left", fontweight="bold")
     for k in TRAINED:
@@ -173,7 +174,7 @@ def main():
     r32 = json.loads((results / "32_recovery_analysis.json").read_text())["models"]
     r33 = json.loads((results / "33_recovery_by_cluster_size.json").read_text())["models"]
     r36 = json.loads((results / "36_verbatim_analysis.json").read_text())["models"]
-    fig, axes = plt.subplots(1, 4, figsize=(17, 4.2))
+    fig, axes = plt.subplots(1, 4, figsize=(18, 4.6), layout="constrained")
     ax, bx, cx, dx = axes
     models = [m for m in RECOVERY if m in r32]
     for j, m in enumerate(models):
@@ -209,6 +210,7 @@ def main():
     dx.set_xscale("log")
     dx.set_xticks(spans)
     dx.set_xticklabels([str(s) for s in spans])
+    dx.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
     dx.set_xlabel("Span length (nt); solid seen, dotted unseen")
     dx.set_ylabel("Exact span recovery rate")
     dx.legend(fontsize=6, frameon=False)
@@ -220,7 +222,7 @@ def main():
 
     # ernie_rna_prior
     p41 = json.loads((results / "41_prior_checks.json").read_text())
-    fig, axes = plt.subplots(1, 3, figsize=(13, 4))
+    fig, axes = plt.subplots(1, 3, figsize=(14, 4.2), layout="constrained")
     xs = [0, *epochs]
     for a, readout in zip(axes[:2], ("primary", "apc_off")):
         for measure, color in (("precision", "#3182bd"), ("recall", "#e6550d"), ("f1_frozen", "k")):
@@ -237,7 +239,7 @@ def main():
         axes[2].plot(xs, [lv["released"], *(lv[str(e)][arm] for e in epochs)], ls, marker="o", ms=3, color="#31a354",
                      label=arm.replace("_", "-"))
     axes[2].set_xlabel("Injected epochs (0 = released)")
-    axes[2].set_ylabel("Correlation of the frozen head's map with the pairing prior")
+    axes[2].set_ylabel("Map correlation with the pairing prior")
     axes[2].legend(fontsize=7, frameon=False)
     axes[2].set_title("c", loc="left", fontweight="bold")
     save(fig, figures, "ernie_rna_prior")
