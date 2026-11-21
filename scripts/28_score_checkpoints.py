@@ -14,6 +14,11 @@ and results/26_sentinels.tsv):
 For "released", the eval and sentinel test F1 must equal results/18_test_scores_<model>.tsv, which
 checks that this path scores exactly as script 18 did.
 
+--family (after <arm> <seed> <epoch>): scores instead the non-eval test sequences of the injected families
+(results/45_family_sequences.tsv), F1 and the same masked-token loss, into separate files
+results/28_scores_<model>_<tag>_family.tsv, 28_mlm_<model>_<tag>_family.tsv and 28_summary_<model>_<tag>_family.json;
+no held-out loss, comparison with the released model or abort check.
+
 Each checkpoint is compared with the released model: abort (exit code 2) if the held-out loss
 rises by more than abort.held_out_loss_rise or the sentinel mean F1 (primary readout) drops by more
 than abort.sentinel_f1_drop.
@@ -84,11 +89,45 @@ def masked_loss(model, tokenizer, seqs, n_masks, fraction, max_tokens, seed):
     return rows
 
 
+def score_family(config, key, tag, model_path, s18, frozen, device, autocast):
+    """The --family mode: F1 and masked-token loss of the non-eval injected-family test sequences."""
+    paths, exp = config["paths"], config["training_experiment"]
+    results = repo_path(paths["results_dir"])
+    group = {r["seq_id"]: r["group"] for r in read_tsv(results / "45_family_sequences.tsv")}
+    tests = [r for r in s18.test_records(config) if r["seq_id"] in group]
+    rows, _ = s18.score_model("multimolecule", model_path, frozen, tests, device, autocast)
+    import multimolecule
+    from multimolecule import RnaTokenizer
+    tokenizer = RnaTokenizer.from_pretrained(model_path)
+    mlm = getattr(multimolecule, exp["mlm_class"][key]).from_pretrained(model_path).to(device).eval()
+    losses = masked_loss(mlm, tokenizer, [(r["seq_id"], r["sequence"]) for r in tests], N_MASKS,
+                         exp["training"]["mask"]["fraction"], exp["replay"]["crop"] + 2, exp["seed"])
+    with open(results / f"28_scores_{key}_{tag}.tsv", "w", newline="") as f:
+        w = csv.writer(f, delimiter="\t")
+        w.writerow(["seq_id", "role", "readout", "f1", "mcc", "tp", "fp", "fn"])
+        for r in rows:
+            w.writerow([r["seq_id"], group[r["seq_id"]], r["readout"], f"{r['f1']:.6f}", f"{r['mcc']:.6f}", r["tp"], r["fp"], r["fn"]])
+    with open(results / f"28_mlm_{key}_{tag}.tsv", "w", newline="") as f:
+        w = csv.writer(f, delimiter="\t")
+        w.writerow(["seq_id", "role", "loss", "masked"])
+        for sid, loss, n in losses:
+            w.writerow([sid, group[sid], f"{loss:.6f}", n])
+    summary = {"model": key, "checkpoint": tag, "sequences": len(tests),
+               "mean_f1": {g: float(np.mean([r["f1"] for r in rows if r["readout"] == "primary" and group[r["seq_id"]] == g]))
+                           for g in sorted(set(group.values()))}}
+    out = results / f"28_summary_{key}_{tag}.json"
+    out.write_text(json.dumps(summary, indent=2))
+    print(json.dumps(summary), flush=True)
+    write_meta(out, config, packages=["torch", "transformers", "multimolecule"])
+
+
 def main():
     config = load_config()
     paths, exp = config["paths"], config["training_experiment"]
     results = repo_path(paths["results_dir"])
     work = repo_path(exp["work_dir"].format(processed_dir=paths["processed_dir"]))
+    family = "--family" in sys.argv
+    sys.argv = [x for x in sys.argv if x != "--family"]
     key = sys.argv[1]
     if sys.argv[2] == "released":
         tag, model_path = "released", config["inference"]["implementations"]["multimolecule"][key]
@@ -102,6 +141,10 @@ def main():
     frozen = json.loads(repo_path(paths["frozen_heads"]).read_text())[key]
     device = config["inference"]["device"]
     autocast = config["inference"]["dtype"] == "float16_autocast"
+
+    if family:
+        score_family(config, key, f"{tag}_family", model_path, s18, frozen, device, autocast)
+        return
 
     eval_rows = read_tsv(results / "26_eval_sequences.tsv")
     roles = {r["seq_id"]: "eval" for r in eval_rows}

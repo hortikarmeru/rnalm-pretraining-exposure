@@ -281,6 +281,7 @@ exposure_checks:
     rinalmo: rnacentral/22.0/rfam/rfam_annotations.tsv.gz
     aido_rna: rnacentral/24.0/rfam/rfam_annotations.tsv.gz
     rna_km: rnacentral/22.0/rfam/rfam_annotations.tsv.gz
+    ernie_rna: rnacentral/21.0/rfam/rfam_annotations.tsv.gz   # the release the ERNIE-RNA paper drew its corpus from
   log_cluster_count: rinalmo_linclust   # RiNALMo only: distinct RiNALMo-corpus clusters (corpora.rinalmo.clusters) among homologs, log(1 + n); script 21
 
 family_assignment:
@@ -494,6 +495,9 @@ training_experiment:   # continued masked-LM training of released models with in
   prior_checks:   # script 41: head reselected per checkpoint, and how much the maps follow the pairing prior (models.ernie_rna)
     model: ernie_rna
     readouts: [primary, apc_off]          # the readouts script 29 analyses for this model
+  family_spillover:   # scripts 45, 28 --family, 40: the injected families' test sequences that are not eval sequences
+    epochs: [1, 8]
+    min_sequences: 5    # second fit: families with at least this many zero-dose sequences
   head_reselection:   # script 43: the readout head chosen again at every checkpoint (RiNALMo micro and mega, RNA-FM; ERNIE-RNA is script 41)
     readouts: [primary]
   dose:   # script 40: F1 gain against dose across checkpoints, next to the observational slope (script 19)

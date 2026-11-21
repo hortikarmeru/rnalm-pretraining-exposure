@@ -43,6 +43,8 @@ seeds; held fixed in the bootstrap), over the same two-sided pairs. Seed 0 also 
 side is not a randomized contrast, so these get bootstrap intervals but no permutation test.
 Also stored: the dose multiple e n / (P c) per checkpoint (median and mean over eval sequences), the share
 of dose variance within families, and the own-set model minus the replay-only model (seed 0, pair-balanced).
+When script 28 --family has scored every injected arm and seed at training_experiment.family_spillover
+epochs, family_spillover gives the same estimand on the injected families' other test sequences (script 45).
 
 Writes results/40_dose_response_<model>[_simulated].json with its .meta.json.
 """
@@ -107,6 +109,70 @@ def homologs_at(hits_path, ids, min_identity):
         if q in targets and float(ident) >= min_identity:
             targets[q].add(t)
     return {q: len(v) for q, v in targets.items()}
+
+
+def family_spillover(results, key, seeds, assign, fs, cfg):
+    """Own-set minus other-set F1 (frozen head, primary, mean over seeds) on the non-eval test sequences of
+    the injected families (script 45 groups, script 28 --family scores), per family, pair-balanced as script
+    29, at fs["epochs"]: zero-dose (every family with >= 1 such sequence; and >= fs["min_sequences"]),
+    incidental-dose, zero-dose split at the median best identity to the injected set, and the eval
+    sequences on the zero-dose pairs with the zero-dose / eval ratio (the same bootstrap draws of pairs)."""
+    groups = read_tsv(results / "45_family_sequences.tsv")
+    evals = read_tsv(results / "26_eval_sequences.tsv")
+    zero_ident = [float(r["best_identity_injected"]) for r in groups if r["group"] == "zero_dose"]
+    median_ident = float(np.median(zero_ident))
+
+    def pair_values(gain, rows):
+        fam = defaultdict(list)
+        for r in rows:
+            fam[r["family"]].append(gain[r["seq_id"]])
+        sides = defaultdict(dict)
+        for f, v in fam.items():
+            sides[assign[f]["pair"]].setdefault(assign[f]["set"], []).append(np.mean(v))
+        return {p: float((np.mean(x["A"]) + np.mean(x["B"])) / 2) for p, x in sides.items() if len(x) == 2}
+
+    def test(vals, ref=None):
+        pairs = sorted(p for p in vals if ref is None or p in ref)
+        v = np.array([vals[p] for p in pairs])
+        rng = np.random.default_rng(cfg["seed"])
+        idx = rng.integers(0, len(v), size=(cfg["bootstrap"], len(v)))
+        null = rng.choice([-1, 1], size=(cfg["sign_flip_permutations"], len(v))) @ v / len(v)
+        k = int(np.sum(np.abs(null) >= abs(v.mean()) - 1e-12))
+        out = summary(v.mean(), v[idx].mean(1)) | {"pairs": len(pairs), "p_sign_flip": (k + 1) / (len(null) + 1)}
+        if ref is not None:   # the eval estimate on the same pairs, and the ratio, with the same resampled pairs
+            r = np.array([ref[p] for p in pairs])
+            out["eval_same_pairs"] = summary(r.mean(), r[idx].mean(1))
+            out["ratio_to_eval"] = summary(v.mean() / r.mean(), v[idx].mean(1) / r[idx].mean(1))
+        return out
+
+    res = {"median_best_identity_zero_dose": median_ident, "by_epoch": {}}
+    for e in fs["epochs"]:
+        def f1(arm, sd):
+            fam_rows = read_tsv(results / f"28_scores_{key}_{arm}_s{sd}_e{e}_family.tsv")
+            return {r["seq_id"]: float(r["f1"]) for r in fam_rows if r["readout"] == "primary"} | \
+                scores(results, key, f"{arm}_s{sd}_e{e}", "eval")
+        a, b = [f1("A", sd) for sd in seeds], [f1("B", sd) for sd in seeds]
+        rows = groups + evals
+        gain = {r["seq_id"]: float(np.mean([(x[r["seq_id"]] - y[r["seq_id"]]) * (1 if r["set"] == "A" else -1)
+                                            for x, y in zip(a, b)])) for r in rows}
+        ev = pair_values(gain, evals)
+        zero = [r for r in groups if r["group"] == "zero_dose"]
+        n_zero = defaultdict(int)
+        for r in zero:
+            n_zero[r["family"]] += 1
+        sets = {"zero_dose": zero,
+                f"zero_dose_families_with_at_least_{fs['min_sequences']}":
+                    [r for r in zero if n_zero[r["family"]] >= fs["min_sequences"]],
+                "zero_dose_identity_below_median": [r for r in zero if float(r["best_identity_injected"]) < median_ident],
+                "zero_dose_identity_at_or_above_median": [r for r in zero if float(r["best_identity_injected"]) >= median_ident],
+                "incidental_dose": [r for r in groups if r["group"] == "incidental_dose"]}
+        entry = {}
+        for name, rs in sets.items():
+            pv = pair_values(gain, rs)
+            entry[name] = test(pv, ev) | {"sequences": len(rs), "families": len({r["family"] for r in rs})}
+        entry["eval"] = test(ev)
+        res["by_epoch"][str(e)] = entry
+    return res
 
 
 def analyse(config, key, simulate, dcfg, notes):
@@ -348,6 +414,11 @@ def analyse(config, key, simulate, dcfg, notes):
         a, b, z = f1("A", 0, e), f1("B", 0, e), f1("0", 0, e)
         bal = balanced({r["seq_id"]: (a if r["set"] == "A" else b)[r["seq_id"]] - z[r["seq_id"]] for r in eval_rows})
         out["own_minus_replay_only_s0"][str(e)] = summary(bal.mean(), bal[boot].mean(1))
+
+    fs = exp.get("family_spillover")
+    if fs and not simulate and all((results / f"28_scores_{key}_{arm}_s{sd}_e{e}_family.tsv").exists()
+                                   for e in fs["epochs"] for arm in ("A", "B") for sd in seeds):
+        out["family_spillover"] = family_spillover(results, key, seeds, assign, fs, cfg)
 
     return out
 
