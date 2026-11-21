@@ -25,7 +25,7 @@ suppressPackageStartupMessages({
   library(parallel)
 })
 
-settings <- fromJSON(commandArgs(trailingOnly = TRUE)[1])
+if (!exists("settings")) settings <- fromJSON(commandArgs(trailingOnly = TRUE)[1])   # script 42 sets it, then sources this file
 CTRL <- lmerControl(optimizer = "bobyqa")
 CTRL_REFIT <- lmerControl(optimizer = "bobyqa", calc.derivs = FALSE)
 STEPS <- c("full", "uncorrelated", "random_intercept")
@@ -253,15 +253,17 @@ joint <- function(keys) {
   out
 }
 
-results <- list(models = list(), joint_models = list())
-for (key in settings$models) {
-  message("fitting ", key)
-  results$models[[key]] <- per_model(key)
+if (sys.nframe() == 0L) {   # run as a script; sourcing (script 42) only defines the functions
+  results <- list(models = list(), joint_models = list())
+  for (key in settings$models) {
+    message("fitting ", key)
+    results$models[[key]] <- per_model(key)
+  }
+  for (name in names(settings$joint_models)) {
+    keys <- settings$joint_models[[name]]
+    if (length(keys) < 2) next
+    message("fitting joint ", name)
+    results$joint_models[[name]] <- joint(keys)
+  }
+  write(toJSON(results, auto_unbox = TRUE, digits = NA, pretty = TRUE, null = "null", na = "null"), settings$out)
 }
-for (name in names(settings$joint_models)) {
-  keys <- settings$joint_models[[name]]
-  if (length(keys) < 2) next
-  message("fitting joint ", name)
-  results$joint_models[[name]] <- joint(keys)
-}
-write(toJSON(results, auto_unbox = TRUE, digits = NA, pretty = TRUE, null = "null", na = "null"), settings$out)

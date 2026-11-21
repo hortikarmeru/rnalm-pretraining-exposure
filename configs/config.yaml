@@ -359,6 +359,8 @@ analysis:
   sensitivity_joint_slopes: true   # adds by-family slopes for size and log_homologs x size
   max_length:              # main fit on test sequences up to this length, with a fit on all lengths next to it; scripts 23 and 24 use the same sequences
     rna_km: 512            # models.rna_km.pretraining_max_length: longer sequences are outside what the model was trained on
+  joint_size_influence:    # script 42: the joint fit without by-family size slopes, refitted without each of the five largest test families and without all five
+    families: [RF00001, RF00005, RF00023, RF00010, RF00169]   # 5S rRNA, tRNA, tmRNA, RNase P (bacterial A), bacterial small SRP: 28% of test sequences
   sensitivity_min_length: [50, 40]   # refits without test sequences shorter than this: the search's 15-mer seeds and E-value cutoff find fewer distant homologs of short sequences
   head_specialization:     # script 25: do larger models carry structure in different heads for heavily exposed RNA?
     family: 5S_rRNA        # the family behind the high-exposure drop (scripts 19 and 23)

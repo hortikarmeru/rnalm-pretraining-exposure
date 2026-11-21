@@ -41,6 +41,8 @@ other difference D_S also holds any generic difference g between model B and mod
 tau_A = D_A + g and tau_B = D_B - g, with g = sentinel mean F1 of model B minus model A (mean over
 seeds; held fixed in the bootstrap), over the same two-sided pairs. Seed 0 also gives each side against the replay-only model. One
 side is not a randomized contrast, so these get bootstrap intervals but no permutation test.
+Also stored: the dose multiple e n / (P c) per checkpoint (median and mean over eval sequences), the share
+of dose variance within families, and the own-set model minus the replay-only model (seed 0, pair-balanced).
 
 Writes results/40_dose_response_<model>[_simulated].json with its .meta.json.
 """
@@ -320,6 +322,32 @@ def analyse(config, key, simulate, dcfg, notes):
     out["dose_by_set"] = {s: {"families": sum(assign[f]["set"] == s for f in fam_of),
                               "family_mean_times_seen": {str(e): family_mean(x[e], s) for e in epochs},
                               "family_mean_homolog_count": family_mean(d_count, s)} for s in ("A", "B")}
+
+    # dose multiple: injected presentations over pretraining presentations, e n / (P c), per eval sequence
+    # (sequences with c = 0 have no pretraining presentations and are counted, not averaged)
+    c_arr = np.array([clusters.get(r["seq_id"], 0) for r in eval_rows], dtype=float)
+    n_arr = np.array([int(r["injected_homologs"]) for r in eval_rows], dtype=float)
+    has_c = c_arr > 0
+    out["dose_multiple"] = {"sequences_without_pretraining_presentations": int((~has_c).sum())} | {
+        str(e): {"median": float(np.median(e * n_arr[has_c] / (P * c_arr[has_c]))),
+                 "mean": float(np.mean(e * n_arr[has_c] / (P * c_arr[has_c])))} for e in epochs}
+
+    # share of the eval sequences' dose variance that lies within families (sums of squares)
+    def within_share(values):
+        within = sum(float(((np.array([values[q] for q in qs]) - np.mean([values[q] for q in qs])) ** 2).sum())
+                     for qs in fam_of.values())
+        v = np.array([values[r["seq_id"]] for r in eval_rows])
+        return within / float(((v - v.mean()) ** 2).sum())
+
+    out["within_family_dose_variance_share"] = {"times_seen_last": within_share(x[last]),
+                                                "homolog_count": within_share(d_count)}
+
+    # own-set model minus replay-only on each eval family, seed 0, pair-balanced (beside the zero-dose point)
+    out["own_minus_replay_only_s0"] = {}
+    for e in epochs:
+        a, b, z = f1("A", 0, e), f1("B", 0, e), f1("0", 0, e)
+        bal = balanced({r["seq_id"]: (a if r["set"] == "A" else b)[r["seq_id"]] - z[r["seq_id"]] for r in eval_rows})
+        out["own_minus_replay_only_s0"][str(e)] = summary(bal.mean(), bal[boot].mean(1))
 
     return out
 
