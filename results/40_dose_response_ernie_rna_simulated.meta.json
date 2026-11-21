@@ -1,7 +1,7 @@
 {
   "output": "results/40_dose_response_ernie_rna_simulated.json",
-  "created": "2026-11-18T06:27:17+00:00",
-  "git_commit": "300344f205e30de39e6cb64eb0e68073cb5a8e61",
+  "created": "2026-11-21T04:24:08+00:00",
+  "git_commit": "35b1fda777899f5467ac46e06f38dbaf4c3d758e",
   "git_dirty": false,
   "command": [
     "scripts/40_training_dose_response.py",
@@ -602,6 +602,15 @@
       "max_length": {
         "rna_km": 512
       },
+      "joint_size_influence": {
+        "families": [
+          "RF00001",
+          "RF00005",
+          "RF00023",
+          "RF00010",
+          "RF00169"
+        ]
+      },
       "sensitivity_min_length": [
         50,
         40
@@ -863,6 +872,13 @@
       },
       "secondary_readouts": {
         "ernie_rna": [
+          "apc_off"
+        ]
+      },
+      "prior_checks": {
+        "model": "ernie_rna",
+        "readouts": [
+          "primary",
           "apc_off"
         ]
       },

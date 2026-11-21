@@ -1,7 +1,7 @@
 {
   "output": "results/40_dose_response_rinalmo_mega.json",
-  "created": "2026-11-16T09:16:09+00:00",
-  "git_commit": "106ef93c833e9b22e48c3b24a1926388811dc9bd",
+  "created": "2026-11-21T04:23:32+00:00",
+  "git_commit": "35b1fda777899f5467ac46e06f38dbaf4c3d758e",
   "git_dirty": false,
   "command": [
     "scripts/40_training_dose_response.py",
@@ -64,6 +64,12 @@
         "n_layers": 10,
         "n_heads": 12
       },
+      "rna_km": {
+        "pretraining_max_length": 512
+      },
+      "ernie_rna": {
+        "pairing_prior_map": 0
+      },
       "dna_lm": {
         "name": "aido_dna_300m",
         "checkpoint": "genbio-ai/AIDO.DNA-300M",
@@ -92,12 +98,17 @@
           "rinalmo_micro": "multimolecule/rinalmo-micro",
           "rinalmo_mega": "multimolecule/rinalmo-mega",
           "rinalmo_giga": "multimolecule/rinalmo-giga",
-          "rna_msm": "multimolecule/rnamsm"
+          "rna_msm": "multimolecule/rnamsm",
+          "ernie_rna": "multimolecule/ernierna",
+          "ernie_rna_layer0": "multimolecule/ernierna"
         },
         "genbio": {
           "aido_rna_650m": "genbio-ai/GB.RNA-650M",
           "aido_rna_1.6b": "genbio-ai/GB.RNA-1.6B",
           "aido_dna_300m": "genbio-ai/AIDO.DNA-300M"
+        },
+        "rnakm": {
+          "rna_km": "data/raw/rna_km/weight.pth"
         }
       },
       "memory_check": {
@@ -189,6 +200,16 @@
           "median_f1": 0.579,
           "mean_f1": 0.508,
           "median_mcc": 0.595
+        },
+        "rna_km": {
+          "median_f1": 0.473,
+          "mean_f1": 0.492,
+          "median_mcc": 0.489
+        },
+        "ernie_rna": {
+          "median_f1": 0.259,
+          "mean_f1": 0.3,
+          "median_mcc": 0.356
         }
       },
       "exclude_test_overlap": [
@@ -201,7 +222,10 @@
         "rinalmo_mega": "rinalmo",
         "rinalmo_giga": "rinalmo",
         "aido_rna_650m": "aido_rna",
-        "aido_rna_1.6b": "aido_rna"
+        "aido_rna_1.6b": "aido_rna",
+        "rna_km": "rna_km",
+        "ernie_rna": "ernie_rna",
+        "ernie_rna_layer0": "ernie_rna"
       },
       "low_exposure": "at_or_below_median"
     },
@@ -331,6 +355,30 @@
           "rnacentral/24.0/rnacentral_inactive.fasta.gz"
         ]
       },
+      "rna_km": {
+        "release": "22.0",
+        "dedup_release": {
+          "name": "22.0_active",
+          "release": "22.0",
+          "files": [
+            "rnacentral_active.fasta.gz"
+          ]
+        },
+        "build_root": "processed",
+        "build_sources": [
+          "rnacentral_cdhit100/22.0_active.fasta"
+        ]
+      },
+      "ernie_rna": {
+        "dedup_release": {
+          "name": "ernie_rna_dataset0",
+          "path": "ernie_rna/rnacentral_data_raw_lenst1022.fasta"
+        },
+        "build_root": "processed",
+        "build_sources": [
+          "rnacentral_cdhit100/ernie_rna_dataset0.fasta"
+        ]
+      },
       "dedup": {
         "tool": "cd-hit-est",
         "identity": 1.0,
@@ -432,7 +480,8 @@
       "rfam_annotations": {
         "rna_fm": "rnacentral/19.0/rfam/rfam_annotations.tsv.gz",
         "rinalmo": "rnacentral/22.0/rfam/rfam_annotations.tsv.gz",
-        "aido_rna": "rnacentral/24.0/rfam/rfam_annotations.tsv.gz"
+        "aido_rna": "rnacentral/24.0/rfam/rfam_annotations.tsv.gz",
+        "rna_km": "rnacentral/22.0/rfam/rfam_annotations.tsv.gz"
       },
       "log_cluster_count": "rinalmo_linclust"
     },
@@ -480,6 +529,16 @@
       "one_pair_per_base": false,
       "canonical_only": false,
       "f1_matching": "exact",
+      "eligible_layers": {
+        "ernie_rna": [
+          1,
+          12
+        ],
+        "ernie_rna_layer0": [
+          0,
+          0
+        ]
+      },
       "variants": {
         "one_pair_per_base": "greedy_by_score",
         "apc_off": "no_apc"
@@ -539,6 +598,18 @@
       "exposure_test_sides": "two",
       "sensitivity_permutations": false,
       "sensitivity_joint_slopes": true,
+      "max_length": {
+        "rna_km": 512
+      },
+      "joint_size_influence": {
+        "families": [
+          "RF00001",
+          "RF00005",
+          "RF00023",
+          "RF00010",
+          "RF00169"
+        ]
+      },
       "sensitivity_min_length": [
         50,
         40
@@ -678,8 +749,16 @@
       "work_dir": "{processed_dir}/training_experiment",
       "models": [
         "rinalmo_micro",
-        "rinalmo_mega"
+        "rinalmo_mega",
+        "rna_fm",
+        "ernie_rna"
       ],
+      "mlm_class": {
+        "rinalmo_micro": "RiNALMoForMaskedLM",
+        "rinalmo_mega": "RiNALMoForMaskedLM",
+        "rna_fm": "RnaFmForMaskedLM",
+        "ernie_rna": "ErnieRnaForMaskedLM"
+      },
       "baseline_model": "rinalmo_micro",
       "injection_corpus": "post_snapshot",
       "replay_corpus": "rinalmo",
@@ -716,6 +795,19 @@
         "crop": 1022,
         "held_out": 2000
       },
+      "model_data": {
+        "rna_fm": {
+          "replay_corpus": "rna_fm",
+          "max_length": 1022,
+          "subdir": "rna_fm"
+        },
+        "ernie_rna": {
+          "replay_corpus": "ernie_rna",
+          "replay_records": "ernie_rna/rnacentral_data_raw_lenst1022.fasta",
+          "max_length": 1022,
+          "subdir": "ernie_rna"
+        }
+      },
       "training": {
         "tokens_per_run": 560000000,
         "injected_epochs": 8,
@@ -732,6 +824,18 @@
           "rinalmo_mega": {
             "micro_batch_tokens": 4096,
             "max_attention_cells": 1048576
+          },
+          "rna_fm": {
+            "micro_batch_tokens": 8192
+          },
+          "ernie_rna": {
+            "micro_batch_tokens": 8192
+          }
+        },
+        "model_config_overrides": {
+          "rna_fm": {
+            "attention_dropout": 0.0,
+            "hidden_dropout": 0.0
           }
         },
         "learning_rate": 1e-05,
@@ -765,6 +869,18 @@
         "null_band": 0.01,
         "seed": 20261111
       },
+      "secondary_readouts": {
+        "ernie_rna": [
+          "apc_off"
+        ]
+      },
+      "prior_checks": {
+        "model": "ernie_rna",
+        "readouts": [
+          "primary",
+          "apc_off"
+        ]
+      },
       "dose": {
         "pretraining_epochs": 6,
         "cluster_table": "21_cluster_counts_rinalmo.tsv",
@@ -772,7 +888,36 @@
           "times_seen": "cluster_count",
           "homolog_count": "main"
         },
-        "observational_draws": 10000
+        "observational_draws": 10000,
+        "high_identity": 0.95,
+        "overrides": {
+          "rna_fm": {
+            "pretraining_epochs": [
+              1,
+              5,
+              20
+            ],
+            "cluster_table": null,
+            "observational_fits": {
+              "times_seen": "main",
+              "homolog_count": "main"
+            },
+            "primary_scale": "homolog_count"
+          },
+          "ernie_rna": {
+            "pretraining_epochs": [
+              1,
+              5,
+              20
+            ],
+            "cluster_table": null,
+            "observational_fits": {
+              "times_seen": "main",
+              "homolog_count": "main"
+            },
+            "primary_scale": "homolog_count"
+          }
+        }
       },
       "probe": {
         "n_train_families": 100,
