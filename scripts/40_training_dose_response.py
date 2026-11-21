@@ -115,7 +115,8 @@ def family_spillover(results, key, seeds, assign, fs, cfg):
     """Own-set minus other-set F1 (frozen head, primary, mean over seeds) on the non-eval test sequences of
     the injected families (script 45 groups, script 28 --family scores), per family, pair-balanced as script
     29, at fs["epochs"]: zero-dose (every family with >= 1 such sequence; and >= fs["min_sequences"]),
-    incidental-dose, zero-dose split at the median best identity to the injected set, and the eval
+    incidental-dose, zero-dose split at the median best identity to the injected set (at or below / above; 0 = nothing
+    aligns over 80% of the sequence), and the eval
     sequences on the zero-dose pairs with the zero-dose / eval ratio (the same bootstrap draws of pairs)."""
     groups = read_tsv(results / "45_family_sequences.tsv")
     evals = read_tsv(results / "26_eval_sequences.tsv")
@@ -163,8 +164,8 @@ def family_spillover(results, key, seeds, assign, fs, cfg):
         sets = {"zero_dose": zero,
                 f"zero_dose_families_with_at_least_{fs['min_sequences']}":
                     [r for r in zero if n_zero[r["family"]] >= fs["min_sequences"]],
-                "zero_dose_identity_below_median": [r for r in zero if float(r["best_identity_injected"]) < median_ident],
-                "zero_dose_identity_at_or_above_median": [r for r in zero if float(r["best_identity_injected"]) >= median_ident],
+                "zero_dose_identity_at_or_below_median": [r for r in zero if float(r["best_identity_injected"]) <= median_ident],
+                "zero_dose_identity_above_median": [r for r in zero if float(r["best_identity_injected"]) > median_ident],
                 "incidental_dose": [r for r in groups if r["group"] == "incidental_dose"]}
         entry = {}
         for name, rs in sets.items():
