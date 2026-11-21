@@ -621,6 +621,219 @@
           "ci_low": -0.013859562709824087,
           "ci_high": -0.0007198648019934989
         }
+      },
+      "family_spillover": {
+        "median_best_identity_zero_dose": 0.0,
+        "by_epoch": {
+          "1": {
+            "zero_dose": {
+              "estimate": -0.0021464796852996423,
+              "ci_low": -0.005133236945525419,
+              "ci_high": 0.0007826810419539168,
+              "pairs": 13,
+              "p_sign_flip": 0.1995,
+              "eval_same_pairs": {
+                "estimate": -0.002417185902981742,
+                "ci_low": -0.00581375680959158,
+                "ci_high": 0.0011323605477003855
+              },
+              "ratio_to_eval": {
+                "estimate": 0.888007696326473,
+                "ci_low": -3.94445077316151,
+                "ci_high": 6.029516169701067
+              },
+              "sequences": 1580,
+              "families": 36
+            },
+            "zero_dose_families_with_at_least_5": {
+              "estimate": -0.00034032350324895023,
+              "ci_low": -0.003228058213901204,
+              "ci_high": 0.0024681097477614613,
+              "pairs": 10,
+              "p_sign_flip": 0.7904,
+              "eval_same_pairs": {
+                "estimate": -0.00137297347943182,
+                "ci_low": -0.005645351259444682,
+                "ci_high": 0.002849275520243095
+              },
+              "ratio_to_eval": {
+                "estimate": 0.24787332628579753,
+                "ci_low": -6.216575398756217,
+                "ci_high": 6.827027500148099
+              },
+              "sequences": 1576,
+              "families": 33
+            },
+            "zero_dose_identity_at_or_below_median": {
+              "estimate": -0.0005691487085843596,
+              "ci_low": -0.0037556143286837135,
+              "ci_high": 0.0025787727365723613,
+              "pairs": 13,
+              "p_sign_flip": 0.7463,
+              "eval_same_pairs": {
+                "estimate": -0.002417185902981742,
+                "ci_low": -0.00581375680959158,
+                "ci_high": 0.0011323605477003855
+              },
+              "ratio_to_eval": {
+                "estimate": 0.23545922052676252,
+                "ci_low": -3.8443816420359145,
+                "ci_high": 4.383984633599891
+              },
+              "sequences": 1254,
+              "families": 36
+            },
+            "zero_dose_identity_above_median": {
+              "estimate": -0.0006559360100155682,
+              "ci_low": -0.006147271337437449,
+              "ci_high": 0.0056014941338642715,
+              "pairs": 9,
+              "p_sign_flip": 0.8559,
+              "eval_same_pairs": {
+                "estimate": -0.0013394060265291825,
+                "ci_low": -0.006096322839302603,
+                "ci_high": 0.00343261665843146
+              },
+              "ratio_to_eval": {
+                "estimate": 0.4897215609185382,
+                "ci_low": -12.0690631494974,
+                "ci_high": 12.289405471511024
+              },
+              "sequences": 326,
+              "families": 31
+            },
+            "incidental_dose": {
+              "estimate": -0.003887343683118951,
+              "ci_low": -0.007779044120370375,
+              "ci_high": -6.405902703429633e-05,
+              "pairs": 9,
+              "p_sign_flip": 0.1006,
+              "eval_same_pairs": {
+                "estimate": -0.0032437397602230033,
+                "ci_low": -0.007093439436966936,
+                "ci_high": 0.00040438275508710336
+              },
+              "ratio_to_eval": {
+                "estimate": 1.1984141671253248,
+                "ci_low": -0.09335482490715777,
+                "ci_high": 3.6366556451231644
+              },
+              "sequences": 646,
+              "families": 27
+            },
+            "eval": {
+              "estimate": -0.002816549856340189,
+              "ci_low": -0.006036170133596744,
+              "ci_high": 0.0006005507038763958,
+              "pairs": 14,
+              "p_sign_flip": 0.1316
+            }
+          },
+          "8": {
+            "zero_dose": {
+              "estimate": -0.010217992560427203,
+              "ci_low": -0.02025671229477129,
+              "ci_high": -0.001637653641997477,
+              "pairs": 13,
+              "p_sign_flip": 0.0514,
+              "eval_same_pairs": {
+                "estimate": -0.012808497267321604,
+                "ci_low": -0.020359585012309094,
+                "ci_high": -0.005737278368845396
+              },
+              "ratio_to_eval": {
+                "estimate": 0.7977510825174182,
+                "ci_low": 0.24143240677327416,
+                "ci_high": 1.2897711305881454
+              },
+              "sequences": 1580,
+              "families": 36
+            },
+            "zero_dose_families_with_at_least_5": {
+              "estimate": -0.005278374425004874,
+              "ci_low": -0.01300609488762232,
+              "ci_high": 0.00224755352462773,
+              "pairs": 10,
+              "p_sign_flip": 0.2307,
+              "eval_same_pairs": {
+                "estimate": -0.009675638739184755,
+                "ci_low": -0.01884300215269239,
+                "ci_high": -0.002094216691371301
+              },
+              "ratio_to_eval": {
+                "estimate": 0.5455324002154318,
+                "ci_low": -0.7445448477096442,
+                "ci_high": 0.946871148954546
+              },
+              "sequences": 1576,
+              "families": 33
+            },
+            "zero_dose_identity_at_or_below_median": {
+              "estimate": -0.0040091985133717395,
+              "ci_low": -0.01758274376342982,
+              "ci_high": 0.011620957608126712,
+              "pairs": 13,
+              "p_sign_flip": 0.5981,
+              "eval_same_pairs": {
+                "estimate": -0.012808497267321604,
+                "ci_low": -0.020359585012309094,
+                "ci_high": -0.005737278368845396
+              },
+              "ratio_to_eval": {
+                "estimate": 0.31301084191979583,
+                "ci_low": -1.5806176903572684,
+                "ci_high": 1.1119609916039903
+              },
+              "sequences": 1254,
+              "families": 36
+            },
+            "zero_dose_identity_above_median": {
+              "estimate": -0.013663374109768069,
+              "ci_low": -0.029187885902391384,
+              "ci_high": -0.0015094346902198373,
+              "pairs": 9,
+              "p_sign_flip": 0.0822,
+              "eval_same_pairs": {
+                "estimate": -0.010808520281192937,
+                "ci_low": -0.02063407970183321,
+                "ci_high": -0.0023085289899548076
+              },
+              "ratio_to_eval": {
+                "estimate": 1.2641299414076725,
+                "ci_low": 0.46693488840503017,
+                "ci_high": 1.717788204431163
+              },
+              "sequences": 326,
+              "families": 31
+            },
+            "incidental_dose": {
+              "estimate": -0.018259898738990005,
+              "ci_low": -0.028843977953042325,
+              "ci_high": -0.00861821308866313,
+              "pairs": 9,
+              "p_sign_flip": 0.011,
+              "eval_same_pairs": {
+                "estimate": -0.015941481734115654,
+                "ci_low": -0.025627146595418468,
+                "ci_high": -0.006716782290534968
+              },
+              "ratio_to_eval": {
+                "estimate": 1.1454329681232083,
+                "ci_low": 0.8452336322674353,
+                "ci_high": 1.583522926322677
+              },
+              "sequences": 646,
+              "families": 27
+            },
+            "eval": {
+              "estimate": -0.012848756391084348,
+              "ci_low": -0.019989372822471534,
+              "ci_high": -0.006240414038258771,
+              "pairs": 14,
+              "p_sign_flip": 0.0036
+            }
+          }
+        }
       }
     },
     "5": {
@@ -1231,6 +1444,219 @@
           "ci_low": -0.013859562709824087,
           "ci_high": -0.0007198648019934989
         }
+      },
+      "family_spillover": {
+        "median_best_identity_zero_dose": 0.0,
+        "by_epoch": {
+          "1": {
+            "zero_dose": {
+              "estimate": -0.0021464796852996423,
+              "ci_low": -0.005133236945525419,
+              "ci_high": 0.0007826810419539168,
+              "pairs": 13,
+              "p_sign_flip": 0.1995,
+              "eval_same_pairs": {
+                "estimate": -0.002417185902981742,
+                "ci_low": -0.00581375680959158,
+                "ci_high": 0.0011323605477003855
+              },
+              "ratio_to_eval": {
+                "estimate": 0.888007696326473,
+                "ci_low": -3.94445077316151,
+                "ci_high": 6.029516169701067
+              },
+              "sequences": 1580,
+              "families": 36
+            },
+            "zero_dose_families_with_at_least_5": {
+              "estimate": -0.00034032350324895023,
+              "ci_low": -0.003228058213901204,
+              "ci_high": 0.0024681097477614613,
+              "pairs": 10,
+              "p_sign_flip": 0.7904,
+              "eval_same_pairs": {
+                "estimate": -0.00137297347943182,
+                "ci_low": -0.005645351259444682,
+                "ci_high": 0.002849275520243095
+              },
+              "ratio_to_eval": {
+                "estimate": 0.24787332628579753,
+                "ci_low": -6.216575398756217,
+                "ci_high": 6.827027500148099
+              },
+              "sequences": 1576,
+              "families": 33
+            },
+            "zero_dose_identity_at_or_below_median": {
+              "estimate": -0.0005691487085843596,
+              "ci_low": -0.0037556143286837135,
+              "ci_high": 0.0025787727365723613,
+              "pairs": 13,
+              "p_sign_flip": 0.7463,
+              "eval_same_pairs": {
+                "estimate": -0.002417185902981742,
+                "ci_low": -0.00581375680959158,
+                "ci_high": 0.0011323605477003855
+              },
+              "ratio_to_eval": {
+                "estimate": 0.23545922052676252,
+                "ci_low": -3.8443816420359145,
+                "ci_high": 4.383984633599891
+              },
+              "sequences": 1254,
+              "families": 36
+            },
+            "zero_dose_identity_above_median": {
+              "estimate": -0.0006559360100155682,
+              "ci_low": -0.006147271337437449,
+              "ci_high": 0.0056014941338642715,
+              "pairs": 9,
+              "p_sign_flip": 0.8559,
+              "eval_same_pairs": {
+                "estimate": -0.0013394060265291825,
+                "ci_low": -0.006096322839302603,
+                "ci_high": 0.00343261665843146
+              },
+              "ratio_to_eval": {
+                "estimate": 0.4897215609185382,
+                "ci_low": -12.0690631494974,
+                "ci_high": 12.289405471511024
+              },
+              "sequences": 326,
+              "families": 31
+            },
+            "incidental_dose": {
+              "estimate": -0.003887343683118951,
+              "ci_low": -0.007779044120370375,
+              "ci_high": -6.405902703429633e-05,
+              "pairs": 9,
+              "p_sign_flip": 0.1006,
+              "eval_same_pairs": {
+                "estimate": -0.0032437397602230033,
+                "ci_low": -0.007093439436966936,
+                "ci_high": 0.00040438275508710336
+              },
+              "ratio_to_eval": {
+                "estimate": 1.1984141671253248,
+                "ci_low": -0.09335482490715777,
+                "ci_high": 3.6366556451231644
+              },
+              "sequences": 646,
+              "families": 27
+            },
+            "eval": {
+              "estimate": -0.002816549856340189,
+              "ci_low": -0.006036170133596744,
+              "ci_high": 0.0006005507038763958,
+              "pairs": 14,
+              "p_sign_flip": 0.1316
+            }
+          },
+          "8": {
+            "zero_dose": {
+              "estimate": -0.010217992560427203,
+              "ci_low": -0.02025671229477129,
+              "ci_high": -0.001637653641997477,
+              "pairs": 13,
+              "p_sign_flip": 0.0514,
+              "eval_same_pairs": {
+                "estimate": -0.012808497267321604,
+                "ci_low": -0.020359585012309094,
+                "ci_high": -0.005737278368845396
+              },
+              "ratio_to_eval": {
+                "estimate": 0.7977510825174182,
+                "ci_low": 0.24143240677327416,
+                "ci_high": 1.2897711305881454
+              },
+              "sequences": 1580,
+              "families": 36
+            },
+            "zero_dose_families_with_at_least_5": {
+              "estimate": -0.005278374425004874,
+              "ci_low": -0.01300609488762232,
+              "ci_high": 0.00224755352462773,
+              "pairs": 10,
+              "p_sign_flip": 0.2307,
+              "eval_same_pairs": {
+                "estimate": -0.009675638739184755,
+                "ci_low": -0.01884300215269239,
+                "ci_high": -0.002094216691371301
+              },
+              "ratio_to_eval": {
+                "estimate": 0.5455324002154318,
+                "ci_low": -0.7445448477096442,
+                "ci_high": 0.946871148954546
+              },
+              "sequences": 1576,
+              "families": 33
+            },
+            "zero_dose_identity_at_or_below_median": {
+              "estimate": -0.0040091985133717395,
+              "ci_low": -0.01758274376342982,
+              "ci_high": 0.011620957608126712,
+              "pairs": 13,
+              "p_sign_flip": 0.5981,
+              "eval_same_pairs": {
+                "estimate": -0.012808497267321604,
+                "ci_low": -0.020359585012309094,
+                "ci_high": -0.005737278368845396
+              },
+              "ratio_to_eval": {
+                "estimate": 0.31301084191979583,
+                "ci_low": -1.5806176903572684,
+                "ci_high": 1.1119609916039903
+              },
+              "sequences": 1254,
+              "families": 36
+            },
+            "zero_dose_identity_above_median": {
+              "estimate": -0.013663374109768069,
+              "ci_low": -0.029187885902391384,
+              "ci_high": -0.0015094346902198373,
+              "pairs": 9,
+              "p_sign_flip": 0.0822,
+              "eval_same_pairs": {
+                "estimate": -0.010808520281192937,
+                "ci_low": -0.02063407970183321,
+                "ci_high": -0.0023085289899548076
+              },
+              "ratio_to_eval": {
+                "estimate": 1.2641299414076725,
+                "ci_low": 0.46693488840503017,
+                "ci_high": 1.717788204431163
+              },
+              "sequences": 326,
+              "families": 31
+            },
+            "incidental_dose": {
+              "estimate": -0.018259898738990005,
+              "ci_low": -0.028843977953042325,
+              "ci_high": -0.00861821308866313,
+              "pairs": 9,
+              "p_sign_flip": 0.011,
+              "eval_same_pairs": {
+                "estimate": -0.015941481734115654,
+                "ci_low": -0.025627146595418468,
+                "ci_high": -0.006716782290534968
+              },
+              "ratio_to_eval": {
+                "estimate": 1.1454329681232083,
+                "ci_low": 0.8452336322674353,
+                "ci_high": 1.583522926322677
+              },
+              "sequences": 646,
+              "families": 27
+            },
+            "eval": {
+              "estimate": -0.012848756391084348,
+              "ci_low": -0.019989372822471534,
+              "ci_high": -0.006240414038258771,
+              "pairs": 14,
+              "p_sign_flip": 0.0036
+            }
+          }
+        }
       }
     },
     "20": {
@@ -1840,6 +2266,219 @@
           "estimate": -0.007314410318204715,
           "ci_low": -0.013859562709824087,
           "ci_high": -0.0007198648019934989
+        }
+      },
+      "family_spillover": {
+        "median_best_identity_zero_dose": 0.0,
+        "by_epoch": {
+          "1": {
+            "zero_dose": {
+              "estimate": -0.0021464796852996423,
+              "ci_low": -0.005133236945525419,
+              "ci_high": 0.0007826810419539168,
+              "pairs": 13,
+              "p_sign_flip": 0.1995,
+              "eval_same_pairs": {
+                "estimate": -0.002417185902981742,
+                "ci_low": -0.00581375680959158,
+                "ci_high": 0.0011323605477003855
+              },
+              "ratio_to_eval": {
+                "estimate": 0.888007696326473,
+                "ci_low": -3.94445077316151,
+                "ci_high": 6.029516169701067
+              },
+              "sequences": 1580,
+              "families": 36
+            },
+            "zero_dose_families_with_at_least_5": {
+              "estimate": -0.00034032350324895023,
+              "ci_low": -0.003228058213901204,
+              "ci_high": 0.0024681097477614613,
+              "pairs": 10,
+              "p_sign_flip": 0.7904,
+              "eval_same_pairs": {
+                "estimate": -0.00137297347943182,
+                "ci_low": -0.005645351259444682,
+                "ci_high": 0.002849275520243095
+              },
+              "ratio_to_eval": {
+                "estimate": 0.24787332628579753,
+                "ci_low": -6.216575398756217,
+                "ci_high": 6.827027500148099
+              },
+              "sequences": 1576,
+              "families": 33
+            },
+            "zero_dose_identity_at_or_below_median": {
+              "estimate": -0.0005691487085843596,
+              "ci_low": -0.0037556143286837135,
+              "ci_high": 0.0025787727365723613,
+              "pairs": 13,
+              "p_sign_flip": 0.7463,
+              "eval_same_pairs": {
+                "estimate": -0.002417185902981742,
+                "ci_low": -0.00581375680959158,
+                "ci_high": 0.0011323605477003855
+              },
+              "ratio_to_eval": {
+                "estimate": 0.23545922052676252,
+                "ci_low": -3.8443816420359145,
+                "ci_high": 4.383984633599891
+              },
+              "sequences": 1254,
+              "families": 36
+            },
+            "zero_dose_identity_above_median": {
+              "estimate": -0.0006559360100155682,
+              "ci_low": -0.006147271337437449,
+              "ci_high": 0.0056014941338642715,
+              "pairs": 9,
+              "p_sign_flip": 0.8559,
+              "eval_same_pairs": {
+                "estimate": -0.0013394060265291825,
+                "ci_low": -0.006096322839302603,
+                "ci_high": 0.00343261665843146
+              },
+              "ratio_to_eval": {
+                "estimate": 0.4897215609185382,
+                "ci_low": -12.0690631494974,
+                "ci_high": 12.289405471511024
+              },
+              "sequences": 326,
+              "families": 31
+            },
+            "incidental_dose": {
+              "estimate": -0.003887343683118951,
+              "ci_low": -0.007779044120370375,
+              "ci_high": -6.405902703429633e-05,
+              "pairs": 9,
+              "p_sign_flip": 0.1006,
+              "eval_same_pairs": {
+                "estimate": -0.0032437397602230033,
+                "ci_low": -0.007093439436966936,
+                "ci_high": 0.00040438275508710336
+              },
+              "ratio_to_eval": {
+                "estimate": 1.1984141671253248,
+                "ci_low": -0.09335482490715777,
+                "ci_high": 3.6366556451231644
+              },
+              "sequences": 646,
+              "families": 27
+            },
+            "eval": {
+              "estimate": -0.002816549856340189,
+              "ci_low": -0.006036170133596744,
+              "ci_high": 0.0006005507038763958,
+              "pairs": 14,
+              "p_sign_flip": 0.1316
+            }
+          },
+          "8": {
+            "zero_dose": {
+              "estimate": -0.010217992560427203,
+              "ci_low": -0.02025671229477129,
+              "ci_high": -0.001637653641997477,
+              "pairs": 13,
+              "p_sign_flip": 0.0514,
+              "eval_same_pairs": {
+                "estimate": -0.012808497267321604,
+                "ci_low": -0.020359585012309094,
+                "ci_high": -0.005737278368845396
+              },
+              "ratio_to_eval": {
+                "estimate": 0.7977510825174182,
+                "ci_low": 0.24143240677327416,
+                "ci_high": 1.2897711305881454
+              },
+              "sequences": 1580,
+              "families": 36
+            },
+            "zero_dose_families_with_at_least_5": {
+              "estimate": -0.005278374425004874,
+              "ci_low": -0.01300609488762232,
+              "ci_high": 0.00224755352462773,
+              "pairs": 10,
+              "p_sign_flip": 0.2307,
+              "eval_same_pairs": {
+                "estimate": -0.009675638739184755,
+                "ci_low": -0.01884300215269239,
+                "ci_high": -0.002094216691371301
+              },
+              "ratio_to_eval": {
+                "estimate": 0.5455324002154318,
+                "ci_low": -0.7445448477096442,
+                "ci_high": 0.946871148954546
+              },
+              "sequences": 1576,
+              "families": 33
+            },
+            "zero_dose_identity_at_or_below_median": {
+              "estimate": -0.0040091985133717395,
+              "ci_low": -0.01758274376342982,
+              "ci_high": 0.011620957608126712,
+              "pairs": 13,
+              "p_sign_flip": 0.5981,
+              "eval_same_pairs": {
+                "estimate": -0.012808497267321604,
+                "ci_low": -0.020359585012309094,
+                "ci_high": -0.005737278368845396
+              },
+              "ratio_to_eval": {
+                "estimate": 0.31301084191979583,
+                "ci_low": -1.5806176903572684,
+                "ci_high": 1.1119609916039903
+              },
+              "sequences": 1254,
+              "families": 36
+            },
+            "zero_dose_identity_above_median": {
+              "estimate": -0.013663374109768069,
+              "ci_low": -0.029187885902391384,
+              "ci_high": -0.0015094346902198373,
+              "pairs": 9,
+              "p_sign_flip": 0.0822,
+              "eval_same_pairs": {
+                "estimate": -0.010808520281192937,
+                "ci_low": -0.02063407970183321,
+                "ci_high": -0.0023085289899548076
+              },
+              "ratio_to_eval": {
+                "estimate": 1.2641299414076725,
+                "ci_low": 0.46693488840503017,
+                "ci_high": 1.717788204431163
+              },
+              "sequences": 326,
+              "families": 31
+            },
+            "incidental_dose": {
+              "estimate": -0.018259898738990005,
+              "ci_low": -0.028843977953042325,
+              "ci_high": -0.00861821308866313,
+              "pairs": 9,
+              "p_sign_flip": 0.011,
+              "eval_same_pairs": {
+                "estimate": -0.015941481734115654,
+                "ci_low": -0.025627146595418468,
+                "ci_high": -0.006716782290534968
+              },
+              "ratio_to_eval": {
+                "estimate": 1.1454329681232083,
+                "ci_low": 0.8452336322674353,
+                "ci_high": 1.583522926322677
+              },
+              "sequences": 646,
+              "families": 27
+            },
+            "eval": {
+              "estimate": -0.012848756391084348,
+              "ci_low": -0.019989372822471534,
+              "ci_high": -0.006240414038258771,
+              "pairs": 14,
+              "p_sign_flip": 0.0036
+            }
+          }
         }
       }
     }

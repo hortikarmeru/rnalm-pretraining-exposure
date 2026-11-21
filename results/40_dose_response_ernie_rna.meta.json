@@ -1,7 +1,7 @@
 {
   "output": "results/40_dose_response_ernie_rna.json",
-  "created": "2026-11-21T04:23:50+00:00",
-  "git_commit": "35b1fda777899f5467ac46e06f38dbaf4c3d758e",
+  "created": "2026-11-21T19:27:55+00:00",
+  "git_commit": "f2581a3ee41e77649ca11e2ce9de04cfcc20c43b",
   "git_dirty": false,
   "command": [
     "scripts/40_training_dose_response.py",
@@ -481,7 +481,8 @@
         "rna_fm": "rnacentral/19.0/rfam/rfam_annotations.tsv.gz",
         "rinalmo": "rnacentral/22.0/rfam/rfam_annotations.tsv.gz",
         "aido_rna": "rnacentral/24.0/rfam/rfam_annotations.tsv.gz",
-        "rna_km": "rnacentral/22.0/rfam/rfam_annotations.tsv.gz"
+        "rna_km": "rnacentral/22.0/rfam/rfam_annotations.tsv.gz",
+        "ernie_rna": "rnacentral/21.0/rfam/rfam_annotations.tsv.gz"
       },
       "log_cluster_count": "rinalmo_linclust"
     },
@@ -879,6 +880,18 @@
         "readouts": [
           "primary",
           "apc_off"
+        ]
+      },
+      "family_spillover": {
+        "epochs": [
+          1,
+          8
+        ],
+        "min_sequences": 5
+      },
+      "head_reselection": {
+        "readouts": [
+          "primary"
         ]
       },
       "dose": {
