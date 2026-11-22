@@ -4,7 +4,7 @@ Usage: python scripts/24_figures.py   (environment-extra.yml)
 
 Writes to paths.figures_dir, each as .png and .pdf:
   exposure_slopes     main exposure slope per model (F1 per 10x homologs) with 95% CI; filled marker =
-                      within-family permutation p < 0.05
+                      within-family permutation p < 0.05; ERNIE-RNA also with its APC-off readout (open square)
   exposure_curves     GAMM curve of the exposure effect per model (script 23), log scale, with +-2 SE bands
   exposure_cloud_<m>  every test sequence's F1 against homologs, per model, with the median per count bin
   size_gain_by_family how much the larger model's F1 advantage grows with exposure within each family (slope of
@@ -53,17 +53,28 @@ def main():
     cap = config["analysis"]["max_length"]   # such a model is shown on its sequences up to that length, as fitted
     labels = {m: LABELS[m] + (f" (up to {cap[m]} nt)" if m in cap else "") for m in models}
 
-    fig, ax = plt.subplots(figsize=(6.5, 0.9 + 0.45 * len(models)))
-    for i, m in enumerate(models):
-        t, p = analysis[m]["main"]["terms"]["log_homologs"], analysis[m]["main"]["permutation"]["log_homologs"]["p"]
-        y = len(models) - 1 - i
+    # one row per model (main fit, with its permutation p); ERNIE-RNA also gets its APC-off readout, the only
+    # readout that changes its slope (a sensitivity fit: no permutation, drawn as an open square)
+    rows = []
+    for m in models:
+        rows.append((labels[m], analysis[m]["main"]["terms"]["log_homologs"],
+                     analysis[m]["main"]["permutation"]["log_homologs"]["p"]))
+        if m == "ernie_rna" and "readout_apc_off" in analysis[m]:
+            rows.append((LABELS[m] + ", APC off", analysis[m]["readout_apc_off"]["terms"]["log_homologs"], None))
+    fig, ax = plt.subplots(figsize=(6.5, 0.9 + 0.45 * len(rows)))
+    for i, (label, t, p) in enumerate(rows):
+        y = len(rows) - 1 - i
         ax.plot([t["ci_low"] * LN10, t["ci_high"] * LN10], [y, y], color="0.45", lw=2)
-        ax.plot(t["estimate"] * LN10, y, "o", ms=8, color="0.45", mfc="0.45" if p < 0.05 else "white", mew=2)
+        if p is None:
+            ax.plot(t["estimate"] * LN10, y, "s", ms=7, color="0.45", mfc="white", mew=2)
+        else:
+            ax.plot(t["estimate"] * LN10, y, "o", ms=8, color="0.45", mfc="0.45" if p < 0.05 else "white", mew=2)
     ax.axvline(0, color="0.2", lw=0.8)
-    ax.set_yticks(range(len(models)))
-    ax.set_yticklabels([labels[m] for m in reversed(models)])
+    ax.set_yticks(range(len(rows)))
+    ax.set_yticklabels([r[0] for r in reversed(rows)])
     ax.set_xlabel("F1 change per 10x more homologs (95% CI)")
-    ax.set_title("Exposure effect per model; filled = within-family permutation p < 0.05", fontsize=10)
+    ax.set_title("Exposure effect per model; filled = within-family permutation p < 0.05;\n"
+                 "square = APC-off readout (no permutation test)", fontsize=10)
     save(fig, figures, "exposure_slopes")
 
     n_rows = math.ceil(len(models) / 3)
