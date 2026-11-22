@@ -1,7 +1,7 @@
 {
   "output": "results/tables/47_tables.json",
-  "created": "2026-11-22T02:13:25+00:00",
-  "git_commit": "7fc5f56c8dbe57344b37f59fa0eab0630c56b04a",
+  "created": "2026-11-22T03:11:27+00:00",
+  "git_commit": "b3fc73af9d089fe6bb8d2a37ffec94adb47acc65",
   "git_dirty": false,
   "command": [
     "scripts/47_tables.py"
@@ -614,6 +614,18 @@
         50,
         40
       ],
+      "alternative_head_fits": {
+        "models": [
+          "rna_fm",
+          "rinalmo_micro",
+          "rinalmo_mega",
+          "rinalmo_giga",
+          "aido_rna_650m",
+          "aido_rna_1.6b",
+          "rna_km",
+          "ernie_rna"
+        ]
+      },
       "head_specialization": {
         "family": "5S_rRNA",
         "top_homologs": 30000,
@@ -879,6 +891,13 @@
         "readouts": [
           "primary",
           "apc_off"
+        ]
+      },
+      "alternative_head": {
+        "model": "ernie_rna",
+        "readout": "primary",
+        "same_head_readouts": [
+          "one_pair_per_base"
         ]
       },
       "family_spillover": {

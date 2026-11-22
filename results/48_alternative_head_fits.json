@@ -1,0 +1,1386 @@
+{
+  "rna_fm": {
+    "frozen_head": {
+      "layer": 5,
+      "head": 11,
+      "threshold": 0.536
+    },
+    "alternative_head": {
+      "layer": 5,
+      "head": 11,
+      "threshold": 0.565
+    },
+    "fits": {
+      "frozen_head": {
+        "formula": "f1_primary ~ log_homologs + vienna_f1 + log_length + dataset + (1 + log_homologs | family) ",
+        "step": "full",
+        "problems": [],
+        "messages": [],
+        "singular": false,
+        "n": 10063,
+        "n_sequences": 10063,
+        "n_families": 1221,
+        "singleton_families": 715,
+        "dataset_levels": ["archive_nofam", "archiveii", "bprna_new", "bprna_ts0"],
+        "terms": {
+          "log_homologs": {
+            "estimate": 0.0130502730198657,
+            "se": 0.00171338183789566,
+            "df": 198.649495883424,
+            "t": 7.61667523912465,
+            "p": 1.03672479300502e-12,
+            "ci_low": 0.00967152201868264,
+            "ci_high": 0.0164290240210488
+          }
+        },
+        "random_effects": [
+          {
+            "group": "family",
+            "var1": "(Intercept)",
+            "var2": null,
+            "variance": 0.0157020616196941,
+            "sd_or_cor": 0.125307867349557
+          },
+          {
+            "group": "family",
+            "var1": "log_homologs",
+            "var2": null,
+            "variance": 0.000233167362424939,
+            "sd_or_cor": 0.0152698186768848
+          },
+          {
+            "group": "family",
+            "var1": "(Intercept)",
+            "var2": "log_homologs",
+            "variance": 0.000963833298480333,
+            "sd_or_cor": 0.503720594835812
+          },
+          {
+            "group": "Residual",
+            "var1": null,
+            "var2": null,
+            "variance": 0.00914866127075855,
+            "sd_or_cor": 0.0956486344427277
+          }
+        ]
+      },
+      "alternative_head": {
+        "formula": "f1_alternative_head ~ log_homologs + vienna_f1 + log_length + dataset + (1 + log_homologs | family) ",
+        "step": "full",
+        "problems": [],
+        "messages": [],
+        "singular": false,
+        "n": 10063,
+        "n_sequences": 10063,
+        "n_families": 1221,
+        "singleton_families": 715,
+        "dataset_levels": ["archive_nofam", "archiveii", "bprna_new", "bprna_ts0"],
+        "terms": {
+          "log_homologs": {
+            "estimate": 0.0149857908895011,
+            "se": 0.00203857346132145,
+            "df": 151.657498303878,
+            "t": 7.35111644188036,
+            "p": 1.1390461697861e-11,
+            "ci_low": 0.01095812069112,
+            "ci_high": 0.0190134610878822
+          }
+        },
+        "random_effects": [
+          {
+            "group": "family",
+            "var1": "(Intercept)",
+            "var2": null,
+            "variance": 0.0259391500903746,
+            "sd_or_cor": 0.161056356876637
+          },
+          {
+            "group": "family",
+            "var1": "log_homologs",
+            "var2": null,
+            "variance": 0.000320610937601211,
+            "sd_or_cor": 0.0179056119024515
+          },
+          {
+            "group": "family",
+            "var1": "(Intercept)",
+            "var2": "log_homologs",
+            "variance": 0.00125902090533697,
+            "sd_or_cor": 0.436582077600684
+          },
+          {
+            "group": "Residual",
+            "var1": null,
+            "var2": null,
+            "variance": 0.0123951269335708,
+            "sd_or_cor": 0.111333404392261
+          }
+        ]
+      },
+      "difference": {
+        "formula": "f1_difference ~ log_homologs + vienna_f1 + log_length + dataset + (1 + log_homologs | family) ",
+        "step": "full",
+        "problems": [],
+        "messages": [],
+        "singular": false,
+        "n": 10063,
+        "n_sequences": 10063,
+        "n_families": 1221,
+        "singleton_families": 715,
+        "dataset_levels": ["archive_nofam", "archiveii", "bprna_new", "bprna_ts0"],
+        "terms": {
+          "log_homologs": {
+            "estimate": 0.00247902880079284,
+            "se": 0.00072266451604255,
+            "df": 66.5916680959034,
+            "t": 3.43040061572205,
+            "p": 0.00103930336363533,
+            "ci_low": 0.00103642178619205,
+            "ci_high": 0.00392163581539363
+          }
+        },
+        "random_effects": [
+          {
+            "group": "family",
+            "var1": "(Intercept)",
+            "var2": null,
+            "variance": 0.00171718623220151,
+            "sd_or_cor": 0.0414389458384442
+          },
+          {
+            "group": "family",
+            "var1": "log_homologs",
+            "var2": null,
+            "variance": 2.2696269596635e-05,
+            "sd_or_cor": 0.0047640602007778
+          },
+          {
+            "group": "family",
+            "var1": "(Intercept)",
+            "var2": "log_homologs",
+            "variance": 1.06789631065831e-06,
+            "sd_or_cor": 0.00540932588657723
+          },
+          {
+            "group": "Residual",
+            "var1": null,
+            "var2": null,
+            "variance": 0.00248858079415249,
+            "sd_or_cor": 0.0498856772446009
+          }
+        ]
+      }
+    }
+  },
+  "rinalmo_micro": {
+    "frozen_head": {
+      "layer": 11,
+      "head": 3,
+      "threshold": 0.555
+    },
+    "alternative_head": {
+      "layer": 11,
+      "head": 3,
+      "threshold": 0.643
+    },
+    "fits": {
+      "frozen_head": {
+        "formula": "f1_primary ~ log_homologs + vienna_f1 + log_length + dataset + (1 + log_homologs | family) ",
+        "step": "full",
+        "problems": [],
+        "messages": [],
+        "singular": false,
+        "n": 10063,
+        "n_sequences": 10063,
+        "n_families": 1221,
+        "singleton_families": 715,
+        "dataset_levels": ["archive_nofam", "archiveii", "bprna_new", "bprna_ts0"],
+        "terms": {
+          "log_homologs": {
+            "estimate": 0.00297639488930296,
+            "se": 0.00111240376359751,
+            "df": 192.260115086627,
+            "t": 2.67564259192841,
+            "p": 0.00810197729439627,
+            "ci_low": 0.000782312436243804,
+            "ci_high": 0.00517047734236211
+          }
+        },
+        "random_effects": [
+          {
+            "group": "family",
+            "var1": "(Intercept)",
+            "var2": null,
+            "variance": 0.00697167589218457,
+            "sd_or_cor": 0.0834965621578791
+          },
+          {
+            "group": "family",
+            "var1": "log_homologs",
+            "var2": null,
+            "variance": 8.18800804946744e-05,
+            "sd_or_cor": 0.00904876126852037
+          },
+          {
+            "group": "family",
+            "var1": "(Intercept)",
+            "var2": "log_homologs",
+            "variance": 0.000389667113113446,
+            "sd_or_cor": 0.515746190872575
+          },
+          {
+            "group": "Residual",
+            "var1": null,
+            "var2": null,
+            "variance": 0.00466041138586865,
+            "sd_or_cor": 0.0682672057862972
+          }
+        ]
+      },
+      "alternative_head": {
+        "formula": "f1_alternative_head ~ log_homologs + vienna_f1 + log_length + dataset + (1 + log_homologs | family) ",
+        "step": "full",
+        "problems": [],
+        "messages": [],
+        "singular": false,
+        "n": 10063,
+        "n_sequences": 10063,
+        "n_families": 1221,
+        "singleton_families": 715,
+        "dataset_levels": ["archive_nofam", "archiveii", "bprna_new", "bprna_ts0"],
+        "terms": {
+          "log_homologs": {
+            "estimate": 0.00397582416568769,
+            "se": 0.00163562252341729,
+            "df": 132.657509697894,
+            "t": 2.43077122549097,
+            "p": 0.0164027782883184,
+            "ci_low": 0.000740549488015623,
+            "ci_high": 0.00721109884335976
+          }
+        },
+        "random_effects": [
+          {
+            "group": "family",
+            "var1": "(Intercept)",
+            "var2": null,
+            "variance": 0.016694580194388,
+            "sd_or_cor": 0.129207508274047
+          },
+          {
+            "group": "family",
+            "var1": "log_homologs",
+            "var2": null,
+            "variance": 0.000146948776388167,
+            "sd_or_cor": 0.0121222430427775
+          },
+          {
+            "group": "family",
+            "var1": "(Intercept)",
+            "var2": "log_homologs",
+            "variance": 0.000664464362094217,
+            "sd_or_cor": 0.424229587334411
+          },
+          {
+            "group": "Residual",
+            "var1": null,
+            "var2": null,
+            "variance": 0.0106908787329361,
+            "sd_or_cor": 0.103396705619358
+          }
+        ]
+      },
+      "difference": {
+        "formula": "f1_difference ~ log_homologs + vienna_f1 + log_length + dataset + (1 + log_homologs | family) ",
+        "step": "full",
+        "problems": [],
+        "messages": [],
+        "singular": false,
+        "n": 10063,
+        "n_sequences": 10063,
+        "n_families": 1221,
+        "singleton_families": 715,
+        "dataset_levels": ["archive_nofam", "archiveii", "bprna_new", "bprna_ts0"],
+        "terms": {
+          "log_homologs": {
+            "estimate": 0.000938814156757086,
+            "se": 0.0011164984960169,
+            "df": 151.305837105148,
+            "t": 0.840855728965419,
+            "p": 0.401755628680751,
+            "ci_low": -0.00126712635170081,
+            "ci_high": 0.00314475466521498
+          }
+        },
+        "random_effects": [
+          {
+            "group": "family",
+            "var1": "(Intercept)",
+            "var2": null,
+            "variance": 0.00449062217507156,
+            "sd_or_cor": 0.0670121046906569
+          },
+          {
+            "group": "family",
+            "var1": "log_homologs",
+            "var2": null,
+            "variance": 7.09987923645988e-05,
+            "sd_or_cor": 0.00842607811289445
+          },
+          {
+            "group": "family",
+            "var1": "(Intercept)",
+            "var2": "log_homologs",
+            "variance": 0.000213624088696207,
+            "sd_or_cor": 0.378330612818528
+          },
+          {
+            "group": "Residual",
+            "var1": null,
+            "var2": null,
+            "variance": 0.00536619687359017,
+            "sd_or_cor": 0.0732543300671719
+          }
+        ]
+      }
+    }
+  },
+  "rinalmo_mega": {
+    "frozen_head": {
+      "layer": 29,
+      "head": 12,
+      "threshold": 0.632
+    },
+    "alternative_head": {
+      "layer": 28,
+      "head": 10,
+      "threshold": 0.622
+    },
+    "fits": {
+      "frozen_head": {
+        "formula": "f1_primary ~ log_homologs + vienna_f1 + log_length + dataset + (1 + log_homologs | family) ",
+        "step": "full",
+        "problems": [],
+        "messages": [],
+        "singular": false,
+        "n": 10063,
+        "n_sequences": 10063,
+        "n_families": 1221,
+        "singleton_families": 715,
+        "dataset_levels": ["archive_nofam", "archiveii", "bprna_new", "bprna_ts0"],
+        "terms": {
+          "log_homologs": {
+            "estimate": 0.00283485704594182,
+            "se": 0.00195529526572647,
+            "df": 155.89191639383,
+            "t": 1.44983578471896,
+            "p": 0.149113173562079,
+            "ci_low": -0.0010274341988778,
+            "ci_high": 0.00669714829076143
+          }
+        },
+        "random_effects": [
+          {
+            "group": "family",
+            "var1": "(Intercept)",
+            "var2": null,
+            "variance": 0.0267006677462269,
+            "sd_or_cor": 0.163403389641179
+          },
+          {
+            "group": "family",
+            "var1": "log_homologs",
+            "var2": null,
+            "variance": 0.000276357799925231,
+            "sd_or_cor": 0.016624012750393
+          },
+          {
+            "group": "family",
+            "var1": "(Intercept)",
+            "var2": "log_homologs",
+            "variance": 0.000964594313160447,
+            "sd_or_cor": 0.355097629046553
+          },
+          {
+            "group": "Residual",
+            "var1": null,
+            "var2": null,
+            "variance": 0.0121994736955225,
+            "sd_or_cor": 0.110451227677751
+          }
+        ]
+      },
+      "alternative_head": {
+        "formula": "f1_alternative_head ~ log_homologs + vienna_f1 + log_length + dataset + (1 + log_homologs | family) ",
+        "step": "full",
+        "problems": [],
+        "messages": [],
+        "singular": false,
+        "n": 10063,
+        "n_sequences": 10063,
+        "n_families": 1221,
+        "singleton_families": 715,
+        "dataset_levels": ["archive_nofam", "archiveii", "bprna_new", "bprna_ts0"],
+        "terms": {
+          "log_homologs": {
+            "estimate": 0.00267309722684134,
+            "se": 0.00173745167227036,
+            "df": 106.538496235661,
+            "t": 1.53851601716689,
+            "p": 0.126887322140042,
+            "ci_low": -0.000771368705099227,
+            "ci_high": 0.00611756315878191
+          }
+        },
+        "random_effects": [
+          {
+            "group": "family",
+            "var1": "(Intercept)",
+            "var2": null,
+            "variance": 0.0229751415999089,
+            "sd_or_cor": 0.151575531006521
+          },
+          {
+            "group": "family",
+            "var1": "log_homologs",
+            "var2": null,
+            "variance": 0.000223594732437455,
+            "sd_or_cor": 0.0149530843787312
+          },
+          {
+            "group": "family",
+            "var1": "(Intercept)",
+            "var2": "log_homologs",
+            "variance": 0.00095878092281251,
+            "sd_or_cor": 0.423018637211069
+          },
+          {
+            "group": "Residual",
+            "var1": null,
+            "var2": null,
+            "variance": 0.00952502096078921,
+            "sd_or_cor": 0.0975962138650328
+          }
+        ]
+      },
+      "difference": {
+        "formula": "f1_difference ~ log_homologs + vienna_f1 + log_length + dataset + (1 + log_homologs | family) ",
+        "step": "full",
+        "problems": [],
+        "messages": [],
+        "singular": false,
+        "n": 10063,
+        "n_sequences": 10063,
+        "n_families": 1221,
+        "singleton_families": 715,
+        "dataset_levels": ["archive_nofam", "archiveii", "bprna_new", "bprna_ts0"],
+        "terms": {
+          "log_homologs": {
+            "estimate": 0.000185535255897024,
+            "se": 0.0008579298735513,
+            "df": 173.581412044483,
+            "t": 0.2162592323881,
+            "p": 0.829039618801057,
+            "ci_low": -0.00150778218726305,
+            "ci_high": 0.0018788526990571
+          }
+        },
+        "random_effects": [
+          {
+            "group": "family",
+            "var1": "(Intercept)",
+            "var2": null,
+            "variance": 0.00103326675656527,
+            "sd_or_cor": 0.0321444669665756
+          },
+          {
+            "group": "family",
+            "var1": "log_homologs",
+            "var2": null,
+            "variance": 5.7035330738233e-05,
+            "sd_or_cor": 0.00755217390810308
+          },
+          {
+            "group": "family",
+            "var1": "(Intercept)",
+            "var2": "log_homologs",
+            "variance": -9.81573230022249e-06,
+            "sd_or_cor": -0.0404337940735979
+          },
+          {
+            "group": "Residual",
+            "var1": null,
+            "var2": null,
+            "variance": 0.00327240931400522,
+            "sd_or_cor": 0.0572049763045595
+          }
+        ]
+      }
+    }
+  },
+  "rinalmo_giga": {
+    "frozen_head": {
+      "layer": 31,
+      "head": 1,
+      "threshold": 0.681
+    },
+    "alternative_head": {
+      "layer": 31,
+      "head": 13,
+      "threshold": 0.668
+    },
+    "fits": {
+      "frozen_head": {
+        "formula": "f1_primary ~ log_homologs + vienna_f1 + log_length + dataset + (1 + log_homologs | family) ",
+        "step": "full",
+        "problems": [],
+        "messages": [],
+        "singular": false,
+        "n": 10063,
+        "n_sequences": 10063,
+        "n_families": 1221,
+        "singleton_families": 715,
+        "dataset_levels": ["archive_nofam", "archiveii", "bprna_new", "bprna_ts0"],
+        "terms": {
+          "log_homologs": {
+            "estimate": 0.00915207890247381,
+            "se": 0.00228852640693701,
+            "df": 209.33842504932,
+            "t": 3.99911439725228,
+            "p": 8.81514470135643e-05,
+            "ci_low": 0.00464056742150916,
+            "ci_high": 0.0136635903834385
+          }
+        },
+        "random_effects": [
+          {
+            "group": "family",
+            "var1": "(Intercept)",
+            "var2": null,
+            "variance": 0.0300923677436412,
+            "sd_or_cor": 0.173471518537313
+          },
+          {
+            "group": "family",
+            "var1": "log_homologs",
+            "var2": null,
+            "variance": 0.000535803634158044,
+            "sd_or_cor": 0.0231474325608272
+          },
+          {
+            "group": "family",
+            "var1": "(Intercept)",
+            "var2": "log_homologs",
+            "variance": 0.000760119125391945,
+            "sd_or_cor": 0.189300016695105
+          },
+          {
+            "group": "Residual",
+            "var1": null,
+            "var2": null,
+            "variance": 0.0130688710747037,
+            "sd_or_cor": 0.114319163199805
+          }
+        ]
+      },
+      "alternative_head": {
+        "formula": "f1_alternative_head ~ log_homologs + vienna_f1 + log_length + dataset + (1 + log_homologs | family) ",
+        "step": "full",
+        "problems": [],
+        "messages": [],
+        "singular": false,
+        "n": 10063,
+        "n_sequences": 10063,
+        "n_families": 1221,
+        "singleton_families": 715,
+        "dataset_levels": ["archive_nofam", "archiveii", "bprna_new", "bprna_ts0"],
+        "terms": {
+          "log_homologs": {
+            "estimate": 0.0113873043321896,
+            "se": 0.00237422350578051,
+            "df": 212.310689015653,
+            "t": 4.79622255632842,
+            "p": 3.04200555659216e-06,
+            "ci_low": 0.00670723388288901,
+            "ci_high": 0.0160673747814902
+          }
+        },
+        "random_effects": [
+          {
+            "group": "family",
+            "var1": "(Intercept)",
+            "var2": null,
+            "variance": 0.0364428888235875,
+            "sd_or_cor": 0.190900206452449
+          },
+          {
+            "group": "family",
+            "var1": "log_homologs",
+            "var2": null,
+            "variance": 0.000612335070231257,
+            "sd_or_cor": 0.0247454050326774
+          },
+          {
+            "group": "family",
+            "var1": "(Intercept)",
+            "var2": "log_homologs",
+            "variance": 0.000849722592504781,
+            "sd_or_cor": 0.179877233971223
+          },
+          {
+            "group": "Residual",
+            "var1": null,
+            "var2": null,
+            "variance": 0.012890831836201,
+            "sd_or_cor": 0.113537799151652
+          }
+        ]
+      },
+      "difference": {
+        "formula": "f1_difference ~ log_homologs + vienna_f1 + log_length + dataset + (1 + log_homologs | family) ",
+        "step": "full",
+        "problems": [],
+        "messages": [],
+        "singular": false,
+        "n": 10063,
+        "n_sequences": 10063,
+        "n_families": 1221,
+        "singleton_families": 715,
+        "dataset_levels": ["archive_nofam", "archiveii", "bprna_new", "bprna_ts0"],
+        "terms": {
+          "log_homologs": {
+            "estimate": 0.00354411765425457,
+            "se": 0.00111508731735835,
+            "df": 196.188947533414,
+            "t": 3.17833195578854,
+            "p": 0.00172122767267589,
+            "ci_low": 0.00134502114698675,
+            "ci_high": 0.00574321416152239
+          }
+        },
+        "random_effects": [
+          {
+            "group": "family",
+            "var1": "(Intercept)",
+            "var2": null,
+            "variance": 0.00236840443513237,
+            "sd_or_cor": 0.0486662556103546
+          },
+          {
+            "group": "family",
+            "var1": "log_homologs",
+            "var2": null,
+            "variance": 0.000108118036553689,
+            "sd_or_cor": 0.0103979823308991
+          },
+          {
+            "group": "family",
+            "var1": "(Intercept)",
+            "var2": "log_homologs",
+            "variance": -9.60478531368934e-06,
+            "sd_or_cor": -0.0189806313409469
+          },
+          {
+            "group": "Residual",
+            "var1": null,
+            "var2": null,
+            "variance": 0.00484428337272461,
+            "sd_or_cor": 0.0696008862926659
+          }
+        ]
+      }
+    }
+  },
+  "aido_rna_650m": {
+    "frozen_head": {
+      "layer": 30,
+      "head": 9,
+      "threshold": 0.574
+    },
+    "alternative_head": {
+      "layer": 30,
+      "head": 9,
+      "threshold": 0.62
+    },
+    "fits": {
+      "frozen_head": {
+        "formula": "f1_primary ~ log_homologs + vienna_f1 + log_length + dataset + (1 + log_homologs | family) ",
+        "step": "full",
+        "problems": [],
+        "messages": [],
+        "singular": false,
+        "n": 10063,
+        "n_sequences": 10063,
+        "n_families": 1221,
+        "singleton_families": 715,
+        "dataset_levels": ["archive_nofam", "archiveii", "bprna_new", "bprna_ts0"],
+        "terms": {
+          "log_homologs": {
+            "estimate": 0.0195233022391738,
+            "se": 0.0020721905172824,
+            "df": 263.806120438794,
+            "t": 9.42157686580764,
+            "p": 2.34812980347331e-18,
+            "ci_low": 0.015443164994024,
+            "ci_high": 0.0236034394843237
+          }
+        },
+        "random_effects": [
+          {
+            "group": "family",
+            "var1": "(Intercept)",
+            "var2": null,
+            "variance": 0.0234789041651061,
+            "sd_or_cor": 0.153228274692062
+          },
+          {
+            "group": "family",
+            "var1": "log_homologs",
+            "var2": null,
+            "variance": 0.00046973922407207,
+            "sd_or_cor": 0.021673468205898
+          },
+          {
+            "group": "family",
+            "var1": "(Intercept)",
+            "var2": "log_homologs",
+            "variance": 0.000990406037740661,
+            "sd_or_cor": 0.298226309776997
+          },
+          {
+            "group": "Residual",
+            "var1": null,
+            "var2": null,
+            "variance": 0.0117300785575245,
+            "sd_or_cor": 0.108305487199516
+          }
+        ]
+      },
+      "alternative_head": {
+        "formula": "f1_alternative_head ~ log_homologs + vienna_f1 + log_length + dataset + (1 + log_homologs | family) ",
+        "step": "full",
+        "problems": [],
+        "messages": [],
+        "singular": false,
+        "n": 10063,
+        "n_sequences": 10063,
+        "n_families": 1221,
+        "singleton_families": 715,
+        "dataset_levels": ["archive_nofam", "archiveii", "bprna_new", "bprna_ts0"],
+        "terms": {
+          "log_homologs": {
+            "estimate": 0.0187523830353479,
+            "se": 0.00226617446475626,
+            "df": 273.718779103741,
+            "t": 8.27490704135384,
+            "p": 5.69406456814603e-15,
+            "ci_low": 0.0142910365213274,
+            "ci_high": 0.0232137295493684
+          }
+        },
+        "random_effects": [
+          {
+            "group": "family",
+            "var1": "(Intercept)",
+            "var2": null,
+            "variance": 0.0271614941385678,
+            "sd_or_cor": 0.164807445640565
+          },
+          {
+            "group": "family",
+            "var1": "log_homologs",
+            "var2": null,
+            "variance": 0.000572327185679053,
+            "sd_or_cor": 0.0239233606685819
+          },
+          {
+            "group": "family",
+            "var1": "(Intercept)",
+            "var2": "log_homologs",
+            "variance": 0.000917635787481622,
+            "sd_or_cor": 0.232740158922155
+          },
+          {
+            "group": "Residual",
+            "var1": null,
+            "var2": null,
+            "variance": 0.0138184276399943,
+            "sd_or_cor": 0.117551808322945
+          }
+        ]
+      },
+      "difference": {
+        "formula": "f1_difference ~ log_homologs + vienna_f1 + log_length + dataset + (1 + log_homologs | family) ",
+        "step": "full",
+        "problems": [],
+        "messages": [],
+        "singular": false,
+        "n": 10063,
+        "n_sequences": 10063,
+        "n_families": 1221,
+        "singleton_families": 715,
+        "dataset_levels": ["archive_nofam", "archiveii", "bprna_new", "bprna_ts0"],
+        "terms": {
+          "log_homologs": {
+            "estimate": -0.00137989043243289,
+            "se": 0.00052600333848336,
+            "df": 298.615077724735,
+            "t": -2.62334919092256,
+            "p": 0.00915418393054614,
+            "ci_low": -0.00241503343081037,
+            "ci_high": -0.000344747434055402
+          }
+        },
+        "random_effects": [
+          {
+            "group": "family",
+            "var1": "(Intercept)",
+            "var2": null,
+            "variance": 0.000349796052037251,
+            "sd_or_cor": 0.0187028354010094
+          },
+          {
+            "group": "family",
+            "var1": "log_homologs",
+            "var2": null,
+            "variance": 2.2162457051731e-05,
+            "sd_or_cor": 0.00470770188645489
+          },
+          {
+            "group": "family",
+            "var1": "(Intercept)",
+            "var2": "log_homologs",
+            "variance": -7.42676527483884e-06,
+            "sd_or_cor": -0.0843496515530984
+          },
+          {
+            "group": "Residual",
+            "var1": null,
+            "var2": null,
+            "variance": 0.00139621675640669,
+            "sd_or_cor": 0.0373659839480601
+          }
+        ]
+      }
+    }
+  },
+  "aido_rna_1.6b": {
+    "frozen_head": {
+      "layer": 30,
+      "head": 2,
+      "threshold": 0.677
+    },
+    "alternative_head": {
+      "layer": 30,
+      "head": 30,
+      "threshold": 0.663
+    },
+    "fits": {
+      "frozen_head": {
+        "formula": "f1_primary ~ log_homologs + vienna_f1 + log_length + dataset + (1 + log_homologs | family) ",
+        "step": "full",
+        "problems": [],
+        "messages": [],
+        "singular": false,
+        "n": 10063,
+        "n_sequences": 10063,
+        "n_families": 1221,
+        "singleton_families": 715,
+        "dataset_levels": ["archive_nofam", "archiveii", "bprna_new", "bprna_ts0"],
+        "terms": {
+          "log_homologs": {
+            "estimate": 0.0279000427072226,
+            "se": 0.00253814149864308,
+            "df": 327.65885371211,
+            "t": 10.9923117848782,
+            "p": 3.89235827458534e-24,
+            "ci_low": 0.0229069335616918,
+            "ci_high": 0.0328931518527533
+          }
+        },
+        "random_effects": [
+          {
+            "group": "family",
+            "var1": "(Intercept)",
+            "var2": null,
+            "variance": 0.0332433952676192,
+            "sd_or_cor": 0.182327713931863
+          },
+          {
+            "group": "family",
+            "var1": "log_homologs",
+            "var2": null,
+            "variance": 0.000876245774601967,
+            "sd_or_cor": 0.0296014488598441
+          },
+          {
+            "group": "family",
+            "var1": "(Intercept)",
+            "var2": "log_homologs",
+            "variance": 2.99725098868202e-05,
+            "sd_or_cor": 0.0055533808333176
+          },
+          {
+            "group": "Residual",
+            "var1": null,
+            "var2": null,
+            "variance": 0.0146945195572658,
+            "sd_or_cor": 0.121220953457997
+          }
+        ]
+      },
+      "alternative_head": {
+        "formula": "f1_alternative_head ~ log_homologs + vienna_f1 + log_length + dataset + (1 + log_homologs | family) ",
+        "step": "full",
+        "problems": [],
+        "messages": [],
+        "singular": false,
+        "n": 10063,
+        "n_sequences": 10063,
+        "n_families": 1221,
+        "singleton_families": 715,
+        "dataset_levels": ["archive_nofam", "archiveii", "bprna_new", "bprna_ts0"],
+        "terms": {
+          "log_homologs": {
+            "estimate": 0.0317109790540434,
+            "se": 0.00262065843583694,
+            "df": 290.371334336417,
+            "t": 12.1003861550222,
+            "p": 1.44630954690517e-27,
+            "ci_low": 0.026553084687465,
+            "ci_high": 0.0368688734206217
+          }
+        },
+        "random_effects": [
+          {
+            "group": "family",
+            "var1": "(Intercept)",
+            "var2": null,
+            "variance": 0.0385009599683502,
+            "sd_or_cor": 0.196216614914105
+          },
+          {
+            "group": "family",
+            "var1": "log_homologs",
+            "var2": null,
+            "variance": 0.00102086297434937,
+            "sd_or_cor": 0.0319509463764279
+          },
+          {
+            "group": "family",
+            "var1": "(Intercept)",
+            "var2": "log_homologs",
+            "variance": 0.000570265982093088,
+            "sd_or_cor": 0.0909615725978242
+          },
+          {
+            "group": "Residual",
+            "var1": null,
+            "var2": null,
+            "variance": 0.0136959883113923,
+            "sd_or_cor": 0.117029860768063
+          }
+        ]
+      },
+      "difference": {
+        "formula": "f1_difference ~ log_homologs + vienna_f1 + log_length + dataset + (1 + log_homologs | family) ",
+        "step": "full",
+        "problems": [],
+        "messages": [],
+        "singular": false,
+        "n": 10063,
+        "n_sequences": 10063,
+        "n_families": 1221,
+        "singleton_families": 715,
+        "dataset_levels": ["archive_nofam", "archiveii", "bprna_new", "bprna_ts0"],
+        "terms": {
+          "log_homologs": {
+            "estimate": 0.00652739595199449,
+            "se": 0.000791234207652822,
+            "df": 507.212755513824,
+            "t": 8.24963820934621,
+            "p": 1.37732406361639e-15,
+            "ci_low": 0.00497289604499047,
+            "ci_high": 0.00808189585899851
+          }
+        },
+        "random_effects": [
+          {
+            "group": "family",
+            "var1": "(Intercept)",
+            "var2": null,
+            "variance": 0.000208638530205755,
+            "sd_or_cor": 0.0144443251903907
+          },
+          {
+            "group": "family",
+            "var1": "log_homologs",
+            "var2": null,
+            "variance": 5.47943796132546e-05,
+            "sd_or_cor": 0.00740232258235579
+          },
+          {
+            "group": "family",
+            "var1": "(Intercept)",
+            "var2": "log_homologs",
+            "variance": -3.64933599316127e-05,
+            "sd_or_cor": -0.341309664710223
+          },
+          {
+            "group": "Residual",
+            "var1": null,
+            "var2": null,
+            "variance": 0.00375035055867629,
+            "sd_or_cor": 0.061240105802295
+          }
+        ]
+      }
+    }
+  },
+  "rna_km": {
+    "frozen_head": {
+      "layer": 9,
+      "head": 13,
+      "threshold": 0.685
+    },
+    "alternative_head": {
+      "layer": 9,
+      "head": 13,
+      "threshold": 0.725
+    },
+    "fits": {
+      "frozen_head": {
+        "formula": "f1_primary ~ log_homologs + vienna_f1 + log_length + dataset + (1 + log_homologs | family) ",
+        "step": "full",
+        "problems": [],
+        "messages": [],
+        "singular": false,
+        "n": 9982,
+        "n_sequences": 9982,
+        "n_families": 1218,
+        "singleton_families": 713,
+        "dataset_levels": ["archive_nofam", "archiveii", "bprna_new", "bprna_ts0"],
+        "terms": {
+          "log_homologs": {
+            "estimate": 0.00587276804517244,
+            "se": 0.00226006111994542,
+            "df": 131.667181088352,
+            "t": 2.59849965708638,
+            "p": 0.0104301457708197,
+            "ci_low": 0.00140203921934062,
+            "ci_high": 0.0103434968710043
+          }
+        },
+        "random_effects": [
+          {
+            "group": "family",
+            "var1": "(Intercept)",
+            "var2": null,
+            "variance": 0.0280852154376887,
+            "sd_or_cor": 0.167586441688129
+          },
+          {
+            "group": "family",
+            "var1": "log_homologs",
+            "var2": null,
+            "variance": 0.000405995269964536,
+            "sd_or_cor": 0.0201493243054087
+          },
+          {
+            "group": "family",
+            "var1": "(Intercept)",
+            "var2": "log_homologs",
+            "variance": 0.00125674885929342,
+            "sd_or_cor": 0.37217665901117
+          },
+          {
+            "group": "Residual",
+            "var1": null,
+            "var2": null,
+            "variance": 0.0149511499579871,
+            "sd_or_cor": 0.122274895043861
+          }
+        ]
+      },
+      "alternative_head": {
+        "formula": "f1_alternative_head ~ log_homologs + vienna_f1 + log_length + dataset + (1 + log_homologs | family) ",
+        "step": "full",
+        "problems": [],
+        "messages": [],
+        "singular": false,
+        "n": 9982,
+        "n_sequences": 9982,
+        "n_families": 1218,
+        "singleton_families": 713,
+        "dataset_levels": ["archive_nofam", "archiveii", "bprna_new", "bprna_ts0"],
+        "terms": {
+          "log_homologs": {
+            "estimate": 0.00722568532866528,
+            "se": 0.00249475314142395,
+            "df": 145.185389488743,
+            "t": 2.89635283294644,
+            "p": 0.00435977000472777,
+            "ci_low": 0.00229495960649344,
+            "ci_high": 0.0121564110508371
+          }
+        },
+        "random_effects": [
+          {
+            "group": "family",
+            "var1": "(Intercept)",
+            "var2": null,
+            "variance": 0.0322165663522149,
+            "sd_or_cor": 0.17948973884937
+          },
+          {
+            "group": "family",
+            "var1": "log_homologs",
+            "var2": null,
+            "variance": 0.000523543086536675,
+            "sd_or_cor": 0.0228810639292992
+          },
+          {
+            "group": "family",
+            "var1": "(Intercept)",
+            "var2": "log_homologs",
+            "variance": 0.00120662186805369,
+            "sd_or_cor": 0.293802408534042
+          },
+          {
+            "group": "Residual",
+            "var1": null,
+            "var2": null,
+            "variance": 0.0174744294272833,
+            "sd_or_cor": 0.132190882542191
+          }
+        ]
+      },
+      "difference": {
+        "formula": "f1_difference ~ log_homologs + vienna_f1 + log_length + dataset + (1 + log_homologs | family) ",
+        "step": "full",
+        "problems": [],
+        "messages": [],
+        "singular": false,
+        "n": 9982,
+        "n_sequences": 9982,
+        "n_families": 1218,
+        "singleton_families": 713,
+        "dataset_levels": ["archive_nofam", "archiveii", "bprna_new", "bprna_ts0"],
+        "terms": {
+          "log_homologs": {
+            "estimate": 0.00134492065475946,
+            "se": 0.000564776395886775,
+            "df": 189.088799728034,
+            "t": 2.38133297452659,
+            "p": 0.0182430423315604,
+            "ci_low": 0.000230848886733628,
+            "ci_high": 0.00245899242278529
+          }
+        },
+        "random_effects": [
+          {
+            "group": "family",
+            "var1": "(Intercept)",
+            "var2": null,
+            "variance": 0.000328484985633411,
+            "sd_or_cor": 0.0181241547563855
+          },
+          {
+            "group": "family",
+            "var1": "log_homologs",
+            "var2": null,
+            "variance": 3.56653443103488e-05,
+            "sd_or_cor": 0.00597204691126491
+          },
+          {
+            "group": "family",
+            "var1": "(Intercept)",
+            "var2": "log_homologs",
+            "variance": -7.73825424891518e-05,
+            "sd_or_cor": -0.714927532586286
+          },
+          {
+            "group": "Residual",
+            "var1": null,
+            "var2": null,
+            "variance": 0.00152253726078064,
+            "sd_or_cor": 0.0390197034942687
+          }
+        ]
+      }
+    }
+  },
+  "ernie_rna": {
+    "frozen_head": {
+      "layer": 11,
+      "head": 5,
+      "threshold": 1
+    },
+    "alternative_head": {
+      "layer": 10,
+      "head": 5,
+      "threshold": 1
+    },
+    "fits": {
+      "frozen_head": {
+        "formula": "f1_primary ~ log_homologs + vienna_f1 + log_length + dataset + (1 + log_homologs | family) ",
+        "step": "full",
+        "problems": [],
+        "messages": [],
+        "singular": false,
+        "n": 10063,
+        "n_sequences": 10063,
+        "n_families": 1221,
+        "singleton_families": 715,
+        "dataset_levels": ["archive_nofam", "archiveii", "bprna_new", "bprna_ts0"],
+        "terms": {
+          "log_homologs": {
+            "estimate": 0.0114385821053977,
+            "se": 0.0015063924402984,
+            "df": 364.899494821314,
+            "t": 7.59336133095026,
+            "p": 2.63827382231895e-13,
+            "ci_low": 0.00847628186115266,
+            "ci_high": 0.0144008823496427
+          }
+        },
+        "random_effects": [
+          {
+            "group": "family",
+            "var1": "(Intercept)",
+            "var2": null,
+            "variance": 0.00618512173303682,
+            "sd_or_cor": 0.0786455449026632
+          },
+          {
+            "group": "family",
+            "var1": "log_homologs",
+            "var2": null,
+            "variance": 0.000199694056866172,
+            "sd_or_cor": 0.0141313147607069
+          },
+          {
+            "group": "family",
+            "var1": "(Intercept)",
+            "var2": "log_homologs",
+            "variance": -9.58999791193558e-05,
+            "sd_or_cor": -0.086290267799483
+          },
+          {
+            "group": "Residual",
+            "var1": null,
+            "var2": null,
+            "variance": 0.00766394335389146,
+            "sd_or_cor": 0.0875439509840141
+          }
+        ]
+      },
+      "alternative_head": {
+        "formula": "f1_alternative_head ~ log_homologs + vienna_f1 + log_length + dataset + (1 + log_homologs | family) ",
+        "step": "full",
+        "problems": [],
+        "messages": [],
+        "singular": false,
+        "n": 10063,
+        "n_sequences": 10063,
+        "n_families": 1221,
+        "singleton_families": 715,
+        "dataset_levels": ["archive_nofam", "archiveii", "bprna_new", "bprna_ts0"],
+        "terms": {
+          "log_homologs": {
+            "estimate": 0.0291134689173803,
+            "se": 0.00239342995651012,
+            "df": 192.742654265682,
+            "t": 12.1639109756239,
+            "p": 1.24454805229865e-25,
+            "ci_low": 0.0243927914327269,
+            "ci_high": 0.0338341464020338
+          }
+        },
+        "random_effects": [
+          {
+            "group": "family",
+            "var1": "(Intercept)",
+            "var2": null,
+            "variance": 0.0307628380478442,
+            "sd_or_cor": 0.175393380855277
+          },
+          {
+            "group": "family",
+            "var1": "log_homologs",
+            "var2": null,
+            "variance": 0.000552599164709949,
+            "sd_or_cor": 0.0235074278624853
+          },
+          {
+            "group": "family",
+            "var1": "(Intercept)",
+            "var2": "log_homologs",
+            "variance": -3.80794221219685e-05,
+            "sd_or_cor": -0.00923574721107587
+          },
+          {
+            "group": "Residual",
+            "var1": null,
+            "var2": null,
+            "variance": 0.0144256103352041,
+            "sd_or_cor": 0.120106662326468
+          }
+        ]
+      },
+      "difference": {
+        "formula": "f1_difference ~ log_homologs + vienna_f1 + log_length + dataset + (1 + log_homologs | family) ",
+        "step": "full",
+        "problems": [],
+        "messages": [],
+        "singular": false,
+        "n": 10063,
+        "n_sequences": 10063,
+        "n_families": 1221,
+        "singleton_families": 715,
+        "dataset_levels": ["archive_nofam", "archiveii", "bprna_new", "bprna_ts0"],
+        "terms": {
+          "log_homologs": {
+            "estimate": 0.0200579360451107,
+            "se": 0.00233071812600683,
+            "df": 213.023678705388,
+            "t": 8.60590382908101,
+            "p": 1.6736767507313e-15,
+            "ci_low": 0.0154637115657564,
+            "ci_high": 0.024652160524465
+          }
+        },
+        "random_effects": [
+          {
+            "group": "family",
+            "var1": "(Intercept)",
+            "var2": null,
+            "variance": 0.0205649140113389,
+            "sd_or_cor": 0.143404721021795
+          },
+          {
+            "group": "family",
+            "var1": "log_homologs",
+            "var2": null,
+            "variance": 0.00060673348860281,
+            "sd_or_cor": 0.0246319607137315
+          },
+          {
+            "group": "family",
+            "var1": "(Intercept)",
+            "var2": "log_homologs",
+            "variance": 0.000212239119513926,
+            "sd_or_cor": 0.0600845763142067
+          },
+          {
+            "group": "Residual",
+            "var1": null,
+            "var2": null,
+            "variance": 0.0135371312083932,
+            "sd_or_cor": 0.116349177944639
+          }
+        ]
+      }
+    }
+  }
+}
