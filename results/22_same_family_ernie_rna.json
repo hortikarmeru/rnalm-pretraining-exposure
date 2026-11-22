@@ -1,0 +1,8 @@
+{
+  "corpus": "ernie_rna",
+  "corpus_rnacentral_ids": 20865374,
+  "annotated_corpus_sequences": 17357367,
+  "families_in_release": 3941,
+  "queries_with_value": 9943,
+  "queries_with_family_absent_from_release": 105
+}
