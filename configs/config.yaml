@@ -363,6 +363,8 @@ analysis:
   joint_size_influence:    # script 42: the joint fit without by-family size slopes, refitted without each of the five largest test families and without all five
     families: [RF00001, RF00005, RF00023, RF00010, RF00169]   # 5S rRNA, tRNA, tmRNA, RNase P (bacterial A), bacterial small SRP: 28% of test sequences
   sensitivity_min_length: [50, 40]   # refits without test sequences shorter than this: the search's 15-mer seeds and E-value cutoff find fewer distant homologs of short sequences
+  alternative_head_fits:   # script 48: the main per-model fit with F1 from the head chosen on the high-exposure validation half (script 25, part B)
+    models: [rna_fm, rinalmo_micro, rinalmo_mega, rinalmo_giga, aido_rna_650m, aido_rna_1.6b, rna_km, ernie_rna]
   head_specialization:     # script 25: do larger models carry structure in different heads for heavily exposed RNA?
     family: 5S_rRNA        # the family behind the high-exposure drop (scripts 19 and 23)
     top_homologs: 30000    # its sequences at or above this count form the most-exposed group
@@ -495,6 +497,10 @@ training_experiment:   # continued masked-LM training of released models with in
   prior_checks:   # script 41: head reselected per checkpoint, and how much the maps follow the pairing prior (models.ernie_rna)
     model: ernie_rna
     readouts: [primary, apc_off]          # the readouts script 29 analyses for this model
+  alternative_head:   # script 49: every checkpoint scored with the head chosen on the high-exposure validation half (script 17; analysis.head_specialization.alternative_head)
+    model: ernie_rna
+    readout: primary                      # the head and threshold script 25 scored the test set with (map 10 head 5, threshold 1.0)
+    same_head_readouts: [one_pair_per_base]   # frozen readouts of script 28 on the same map and head (threshold 0.999)
   family_spillover:   # scripts 45, 28 --family, 40: the injected families' test sequences that are not eval sequences
     epochs: [1, 8]
     min_sequences: 5    # second fit: families with at least this many zero-dose sequences

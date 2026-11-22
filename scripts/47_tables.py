@@ -1,6 +1,6 @@
 """Tables 1-4 and Supplementary Tables S1-S10 of the paper, from committed results.
 
-Usage: python scripts/47_tables.py   (after scripts 46 and 25; environment.yml)
+Usage: python scripts/47_tables.py   (after scripts 46, 25, 48 and 49; environment.yml)
 
 Writes tables.output_dir/<table>.csv and <table>.md for each table (cells as printed in the paper), plus
 results/tables/47_tables.meta.json. Every cell comes from a results/ file named in the builder below,
@@ -431,6 +431,21 @@ def table_s4(R, T):
             ["Model", "Count", "Pearson r with log homologs", "Placebo term"], rows,
             "The placebo term was to be fitted only if |r| ≤ 0.7 (Dormann et al., 2013), a limit set before any "
             "data existed.")
+    H = R.json("48_alternative_head_fits")
+    rows = []
+    for m in EIGHT:
+        f = H[m]["fits"]
+        t = {k: f[k]["terms"]["log_homologs"] for k in f}
+        rows.append([LABELS[m], count(f["alternative_head"]["n"]), est(slope(t["frozen_head"])),
+                     est(slope(t["alternative_head"])), pval(t["alternative_head"]["p"]), est(slope(t["difference"])),
+                     pval(t["difference"]["p"])])
+    T.write("table_s4c", "Supplementary Table S4. c, Main model with the alternative head.",
+            ["Model", "n", "Frozen head, slope per 10× homologs [95% CI]", "Alternative head, slope per 10× homologs [95% CI]",
+             "P", "Alternative − frozen [95% CI]", "P"], rows,
+            "The main model fitted to F1 from each head on the same sequences. The last two columns give the exposure "
+            "slope of the same model fitted to each sequence's difference in F1 (alternative head minus frozen head). "
+            "The alternative head is the frozen head's selection rule applied to the high-exposure half of the pool "
+            "(Supplementary Table S10). These fits received no permutation test.")
 
 
 def table_s5(R, T):
@@ -666,9 +681,17 @@ def table_s8(R, T):
                 ("prior_r", "Correlation of the frozen map with the pairing score", 4),
                 ("prior_drop_primary", "F1 cost of zeroing the pairing score, primary", 4),
                 ("prior_drop_apc_off", "F1 cost of zeroing the pairing score, APC off", 4)]
+    a = R.json("49_alternative_head_checkpoints")
+    alt_head = "map {layer} head {head}".format(**a["alternative_head"])
+    other_readouts = {"one_pair_per_base": "one pair per base"}
+    alternative = [("f1_alternative_head", f"F1, {alt_head}, primary", 3), ("precision_alternative_head", f"Precision, {alt_head}, primary", 3),
+                   ("recall_alternative_head", f"Recall, {alt_head}, primary", 3),
+                   ("f1_top_k_alternative_head", f"F1, top-K pairs, {alt_head}", 3)]
+    alternative += [(f"f1_{v}", f"F1, {alt_head}, {other_readouts[v]}", 3) for v in a["same_head_readouts"]]
     rows = []
-    for key, label, d in measures:
-        o, lv = p["own_minus_other"][key], p["levels"][key]
+    for key, label, d in measures + alternative:
+        source = a if (key, label, d) in alternative else p
+        o, lv = source["own_minus_other"][key], source["levels"][key]
         rows.append([label] + [num(o[str(e)]["estimate"], d) for e in epochs[:-1]] + [est(o[str(epochs[-1])], d),
                                                                                       pval(o[str(epochs[-1])]["p_sign_flip"]),
                                                                                       num(lv["released"], d, False),
@@ -685,7 +708,11 @@ def table_s8(R, T):
             "Levels (last two columns) are the mean over the 37 evaluation families of each family's mean, not the "
             "mean over the 562 sequences. Head selection repeated on all 21 checkpoints chose "
             + "; ".join(f"{r.replace('_', ' ').replace('apc', 'APC')}: map {l} head {h}, threshold {t:.1f} ({n} of 21)"
-                        for (r, l, h, t), n in sel.items()) + ".")
+                        for (r, l, h, t), n in sel.items()) + ". "
+            + f"M{alt_head[1:]} at threshold {a['alternative_head']['threshold']:.1f} is the head chosen on the high-exposure "
+            "half of the validation pool"
+            + "".join(f"; the frozen {other_readouts[v]} readout uses the same map and head at threshold {f['threshold']:.3f}"
+                      for v, f in a["same_head_readouts"].items()) + ".")
 
 
 def table_s9(R, T):
