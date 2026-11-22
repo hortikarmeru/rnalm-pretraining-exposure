@@ -1,0 +1,30 @@
+{
+ "tables": [
+  "table1",
+  "table2",
+  "table3",
+  "table4",
+  "table_s1a",
+  "table_s1b",
+  "table_s2a",
+  "table_s2b",
+  "table_s3",
+  "table_s4a",
+  "table_s4b",
+  "table_s5a",
+  "table_s5b",
+  "table_s5c",
+  "table_s6a",
+  "table_s6b",
+  "table_s6c",
+  "table_s7a",
+  "table_s7b",
+  "table_s7c",
+  "table_s8",
+  "table_s9a",
+  "table_s9b",
+  "table_s9c",
+  "table_s9d",
+  "table_s10"
+ ]
+}

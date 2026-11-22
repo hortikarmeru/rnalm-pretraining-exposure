@@ -1,0 +1,14 @@
+**Table 3. Continued training with injected homologs: own-set minus other-set F1 by injected epoch.**
+
+| Model | Homolog-count dose (median Δ ln) | Median dose multiple | Epoch 1 | Epoch 2 | Epoch 4 | Epoch 8 | P (epoch 8) | Masked-token loss, own − other (nats, epoch 8) | Sentinel F1, B − A (seed 0 / 1) | Other set − replay only (epoch 8) | Own set − replay only (epoch 8) | Verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| RiNALMo micro | 0.46 | 0.6×, 1.2×, 2.3×, 4.7× | +0.005 [0.001, 0.009] | +0.009 [0.003, 0.015] | +0.023 [0.012, 0.036] | +0.045 [0.025, 0.067] | 0.0002 | −0.110 [−0.166, −0.060] | +0.005 / 0.000 | −0.006 [−0.013, −0.001] | +0.039 [0.020, 0.061] | positive |
+| RiNALMo mega | 0.46 | 0.6×, 1.2×, 2.3×, 4.7× | +0.020 [0.011, 0.030] | +0.035 [0.017, 0.055] | +0.082 [0.041, 0.132] | +0.145 [0.085, 0.213] | 0.0002 | −0.252 [−0.359, −0.155] | −0.019 / −0.006 | −0.019 [−0.036, −0.002] | +0.130 [0.075, 0.191] | positive |
+| RNA-FM | 0.53 | epoch 8: 5.9× / 1.2× / 0.3× at 1 / 5 / 20 assumed epochs | +0.003 [−0.000, 0.006] | +0.009 [0.005, 0.014] | +0.016 [0.009, 0.024] | +0.024 [0.015, 0.036] | 0.0002 | −0.110 [−0.138, −0.081] | 0.000 / +0.003 | 0.000 [−0.004, 0.004] | +0.023 [0.013, 0.035] | positive |
+| ERNIE-RNA | 0.53 | epoch 8: 5.8× / 1.2× / 0.3× at 1 / 5 / 20 assumed epochs | −0.003 [−0.006, 0.001] | −0.002 [−0.008, 0.003] | −0.007 [−0.013, −0.001] | −0.013 [−0.020, −0.006] | 0.0036 | −0.044 [−0.067, −0.027] | +0.001 / −0.006 | +0.006 [0.002, 0.010] | −0.007 [−0.014, −0.001] | negative |
+| ERNIE-RNA, APC off |  |  | −0.003 [−0.008, 0.001] | −0.005 [−0.010, 0.000] | −0.008 [−0.014, −0.002] | −0.011 [−0.019, −0.003] | 0.027 |  |  |  |  | outside the verdict |
+| RiNALMo giga | pending | pending | pending | pending | pending | pending | pending | pending | pending | pending | pending | pending |
+| AIDO.RNA 650M | pending | pending | pending | pending | pending | pending | pending | pending | pending | pending | pending | pending |
+| AIDO.RNA 1.6B | pending | pending | pending | pending | pending | pending | pending | pending | pending | pending | pending | pending |
+
+Estimates are pair-balanced means over 14 pairs (36 families) of the per-family difference in mean F1 between the model trained on the family's set and the model trained on the other set (frozen primary head, both seeds), with 95% pair-bootstrap intervals (10,000 resamples) and two-sided sign-flip P (9,999 flips). Homolog-count dose: median over the 562 evaluation sequences of ln(1 + corpus + injected homologs) − ln(1 + corpus homologs). Dose multiple: median of injected over original presentations at epochs 1, 2, 4 and 8 (RiNALMo, 6 pretraining epochs, clusters among corpus homologs); RNA-FM and ERNIE-RNA under 1, 5 or 20 assumed pretraining epochs. Replay-only contrasts use seed 0. RiNALMo giga and AIDO.RNA have not been trained.
