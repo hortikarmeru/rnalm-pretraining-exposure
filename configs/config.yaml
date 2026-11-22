@@ -529,3 +529,20 @@ training_experiment:   # continued masked-LM training of released models with in
     max_iter: 1000
     checkpoints_at_epochs: [1, 8]
     seed: 20261111
+
+tables:   # scripts 46 (corpus lengths) and 47 (paper tables, from committed results)
+  output_dir: results/tables   # one .csv and one .md per table
+  corpus_lengths:   # script 46: length distribution of each built corpus (Supplementary Fig. S1)
+    corpora: [rna_fm, rinalmo, aido_rna, rna_km, ernie_rna]
+    log10_bin_width: 0.05
+  published_corpus:   # sizes as the model papers state them, beside the rebuilt corpora (Table 1)
+    rna_fm: {sequences: 23735169, source: "Shen et al. 2024, Fig. 1 (after CD-HIT-EST at 100%)"}
+    rinalmo: {sequences: 36000000, clusters: 17000000, source: "Penic et al. 2025 (36M sequences; about 17M clusters at 70% identity)"}
+    aido_rna: {sequences: 42000000, source: "GB.RNA-1.6B model card (42 million unique)"}
+    rna_km: {sequences: 23000000, clusters: 8900000, source: "Gong et al. 2024 (23M 512-nt fragments; 8.9M clusters at 80%)"}
+    ernie_rna: {sequences: 20400000, source: "Yin et al. 2025 (20.4M after CD-HIT-EST at 100%)"}
+  hit_identity:   # Supplementary Table S3: identity of 80/80 hits by query length, in one corpus
+    corpus: rinalmo
+    length_bins: [0, 30, 40, 50, 100]   # lower edges, nt
+    identity_band: [0.80, 0.83]         # band the E-value cutoff removes for short queries
+    high_identity: 0.90
