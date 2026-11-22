@@ -17,7 +17,8 @@ Writes to paths.figures_dir, each as .png and .pdf:
                       sequence's closest corpus hit; c: by RiNALMo cluster size (script 33); d: exact-span rate
                       seen and unseen by span length (script 36)
   ernie_rna_prior     ERNIE-RNA (script 41): own-set minus other-set precision, recall and F1 of the frozen head by
-                      epoch, primary (a) and APC off (b), 95% CI; c: correlation of the frozen head's map with the
+                      epoch, primary (a) and APC off (b), 95% CI; in a, also F1 of the alternative head (map 10
+                      head 5, primary readout, script 49); c: correlation of the frozen head's map with the
                       pairing prior by checkpoint (mean over families; own-set, other-set and replay-only models)
   training_design     a: the crossover design (counts from script 26 and the config)
   corpus_lengths      length distribution of each built corpus (script 46) on a log axis, with the published
@@ -229,18 +230,25 @@ def main():
 
     # ernie_rna_prior
     p41 = json.loads((results / "41_prior_checks.json").read_text())
+    p49 = json.loads((results / "49_alternative_head_checkpoints.json").read_text())
+    alt, frozen = p49["alternative_head"], p49["frozen_head"]
+    frozen_label = f"F1, map {frozen['layer']} head {frozen['head']} (frozen)"   # legend is drawn in a (primary)
     fig, axes = plt.subplots(1, 3, figsize=(14, 4.2), layout="constrained")
     for a, readout, letter in ((axes[0], "primary", "a"), (axes[1], "apc_off", "b")):
-        for o, (measure, color) in zip((-0.12, 0, 0.12), (("precision", "#3182bd"), ("recall", "#e6550d"),
-                                                          ("f1_frozen", "k"))):
+        for o, (measure, color) in zip((-0.18, -0.06, 0.06), (("precision", "#3182bd"), ("recall", "#e6550d"),
+                                                             ("f1_frozen", "k"))):
             for i, e in enumerate(epochs):
                 errbar(a, i + o, p41["own_minus_other"][f"{measure}_{readout}"][str(e)], fmt="o", color=color, ms=4,
-                       capsize=2, label=measure.replace("_frozen", "").replace("f1", "F1") if i == 0 else None)
+                       capsize=2, label=(frozen_label if measure == "f1_frozen" else measure) if i == 0 else None)
         a.axhline(0, color="0.6", lw=0.8)
         a.set_xticks(range(len(epochs)))
         a.set_xticklabels([str(e) for e in epochs])
         a.set_xlabel("Injected epochs")
         a.set_title(f"{letter}  {'primary' if readout == 'primary' else 'APC off'}", loc="left", fontweight="bold")
+    # a: F1 of the alternative head (script 49; primary readout, its own threshold fixed for every checkpoint)
+    for i, e in enumerate(epochs):
+        errbar(axes[0], i + 0.18, p49["own_minus_other"]["f1_alternative_head"][str(e)], fmt="D", color="#31a354",
+               ms=4, capsize=2, label=f"F1, map {alt['layer']} head {alt['head']}" if i == 0 else None)
     axes[0].set_ylabel("Own set minus other set")
     axes[0].legend(fontsize=7, frameon=False)
     xs = [0, *epochs]
