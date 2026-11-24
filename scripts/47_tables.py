@@ -661,12 +661,15 @@ def table_s7(R, T):
                     q[f"{label}, epoch {e}: evaluation sequences, same pairs"].append(est(g["eval_same_pairs"]))
                     q[f"{label}, epoch {e}: ratio"].append(est(g["ratio_to_eval"], 2, sign=False))
         z = sp[last]["zero_dose"]
-        q["Sequences (families; pairs)"].append(f"{count(z['sequences'])} ({z['families']}; {z['pairs']})")
+        q["Sequences in the estimate, of all without an injected 80/80 homolog (families; pairs)"].append(
+            f"{count(z['sequences_in_estimate'])} of {count(z['sequences'])} "
+            f"({z['families_in_estimate']} of {z['families']}; {z['pairs']})")
     T.write("table_s7c", "Supplementary Table S7. c, Test sequences of the injected families outside the evaluation set.",
             ["Group"] + cols, [[k] + v for k, v in q.items()],
             "Own-set minus other-set F1 on the injected families' test sequences that were not evaluation sequences, "
             "pair-balanced over the pairs with such sequences on both sides, with 95% pair-bootstrap CI and sign-flip "
-            "P; ratio to the evaluation estimate on the same pairs from the same bootstrap draws.")
+            "P; ratio to the evaluation estimate on the same pairs from the same bootstrap draws. Sequences of "
+            "families in pairs without such sequences on both sides do not enter the estimate.")
 
 
 def table_s8(R, T):

@@ -170,7 +170,11 @@ def family_spillover(results, key, seeds, assign, fs, cfg):
         entry = {}
         for name, rs in sets.items():
             pv = pair_values(gain, rs)
-            entry[name] = test(pv, ev) | {"sequences": len(rs), "families": len({r["family"] for r in rs})}
+            # the estimate uses the pairs with such sequences on both sides (and an eval value)
+            used = [r for r in rs if assign[r["family"]]["pair"] in pv and assign[r["family"]]["pair"] in ev]
+            entry[name] = test(pv, ev) | {"sequences": len(rs), "families": len({r["family"] for r in rs}),
+                                          "sequences_in_estimate": len(used),
+                                          "families_in_estimate": len({r["family"] for r in used})}
         entry["eval"] = test(ev)
         res["by_epoch"][str(e)] = entry
     return res
