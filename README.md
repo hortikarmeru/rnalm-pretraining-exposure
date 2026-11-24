@@ -64,10 +64,12 @@ commit, the full config and package versions.
 | `17`, `18` | Choose and freeze each model's attention head; score all test sequences |
 | `19`–`25` | Mixed-effects models and checks (`19_fit_models.R`), placebo corpus, cluster and same-family counts, shape checks, figures, head specialization by exposure |
 | `26`–`29` | Continued-training experiment: injection sets, training, checkpoint scoring, analysis |
+| `30`–`33` | Masked-letter recovery on matched seen and unseen sequences, overall and by cluster size |
+| `34`–`36` | Verbatim span recovery (spans of 5–50 nt) on the same matched sequences |
 | `37`–`39` | Supervised probe (L1 logistic regression on every head's contact scores) on the released model and the trained checkpoints |
 | `40` | Dose response of the continued-training effect across checkpoints, next to the observational exposure slope |
 | `41` | ERNIE-RNA after continued training: head chosen again per checkpoint, a threshold-free readout, and how much the attention maps follow the model's pairing prior |
-| `42` | RiNALMo joint size model refitted without the largest families (`42_joint_size_influence.R`) |
+| `42` | RiNALMo and AIDO.RNA joint size models refitted without the largest families (`42_joint_size_influence.R`) |
 | `43` | Continued-training experiment with the readout head chosen again at every checkpoint |
 | `44` | Figures for the continued-training experiment, the recovery tests, the corpus lengths and the alternative head |
 | `45` | Test sequences of the injected families that are not eval sequences, grouped by whether their family's injection set holds a homolog of them |
@@ -75,8 +77,6 @@ commit, the full config and package versions.
 | `47` | Paper tables (main and supplementary), from committed results |
 | `48` | Main mixed model refitted with each model's alternative head, the head chosen on the high-exposure half of the validation pool (`48_alternative_head_fits.R`) |
 | `49` | ERNIE-RNA continued-training checkpoints scored with its alternative head (map 10, head 5) |
-| `30`–`33` | Masked-letter recovery on matched seen and unseen sequences, overall and by cluster size |
-| `34`–`36` | Verbatim span recovery (spans of 5–50 nt) on the same matched sequences |
 
 ## Repository layout
 
