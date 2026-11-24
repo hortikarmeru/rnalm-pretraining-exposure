@@ -51,5 +51,5 @@ dependencies:
 # Inference (Windows PC, RTX 4070) -- install separately there:
 #   conda install pytorch pytorch-cuda=12.1 -c pytorch -c nvidia
 #   pip install rna-fm                  # RNA-FM
-#   pip install git+https://github.com/lbcb-sci/RiNALMo   # RiNALMo
+#   pip install git+https://github.com/lbcb-sci/RiNALMo@2c2c5c14a5ae609d8c560a5d9ca32e51e0288955   # RiNALMo (commit used)
 #   RNA-MSM and the DNA language model: follow their repos' install steps
