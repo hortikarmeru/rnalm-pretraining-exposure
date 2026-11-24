@@ -1,7 +1,7 @@
 {
   "output": "results/tables/47_tables.json",
-  "created": "2026-11-22T03:11:27+00:00",
-  "git_commit": "b3fc73af9d089fe6bb8d2a37ffec94adb47acc65",
+  "created": "2026-11-24T21:18:16+00:00",
+  "git_commit": "2e727914bfbf651c9e7878fb9e56e81a439b15ea",
   "git_dirty": false,
   "command": [
     "scripts/47_tables.py"

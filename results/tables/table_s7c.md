@@ -14,6 +14,6 @@
 | No alignment to any injected sequence over 80% of length, epoch 8: estimate | +0.032 [0.018, 0.048] (0.0009) | +0.088 [0.043, 0.153] (0.0005) | +0.016 [0.007, 0.027] (0.0002) | −0.004 [−0.018, 0.012] (0.60) |
 | Families with at least 5 such sequences, epoch 8: estimate | +0.035 [0.020, 0.052] (0.0026) | +0.097 [0.040, 0.175] (0.0026) | +0.019 [0.009, 0.031] (0.0026) | −0.005 [−0.013, 0.002] (0.23) |
 | With an injected 80/80 homolog (not evaluation sequences), epoch 8: estimate | +0.037 [0.020, 0.059] (0.0034) | +0.166 [0.083, 0.258] (0.0034) | +0.031 [0.016, 0.048] (0.0081) | −0.018 [−0.029, −0.009] (0.011) |
-| Sequences (families; pairs) | 1,580 (36; 13) | 1,580 (36; 13) | 1,580 (36; 13) | 1,580 (36; 13) |
+| Sequences in the estimate, of all without an injected 80/80 homolog (families; pairs) | 1,569 of 1,580 (34 of 36; 13) | 1,569 of 1,580 (34 of 36; 13) | 1,569 of 1,580 (34 of 36; 13) | 1,569 of 1,580 (34 of 36; 13) |
 
-Own-set minus other-set F1 on the injected families' test sequences that were not evaluation sequences, pair-balanced over the pairs with such sequences on both sides, with 95% pair-bootstrap CI and sign-flip P; ratio to the evaluation estimate on the same pairs from the same bootstrap draws.
+Own-set minus other-set F1 on the injected families' test sequences that were not evaluation sequences, pair-balanced over the pairs with such sequences on both sides, with 95% pair-bootstrap CI and sign-flip P; ratio to the evaluation estimate on the same pairs from the same bootstrap draws. Sequences of families in pairs without such sequences on both sides do not enter the estimate.

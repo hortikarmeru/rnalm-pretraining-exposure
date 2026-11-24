@@ -643,7 +643,9 @@
                 "ci_high": 6.029516169701067
               },
               "sequences": 1580,
-              "families": 36
+              "families": 36,
+              "sequences_in_estimate": 1569,
+              "families_in_estimate": 34
             },
             "zero_dose_families_with_at_least_5": {
               "estimate": -0.00034032350324895023,
@@ -662,7 +664,9 @@
                 "ci_high": 6.827027500148099
               },
               "sequences": 1576,
-              "families": 33
+              "families": 33,
+              "sequences_in_estimate": 1283,
+              "families_in_estimate": 28
             },
             "zero_dose_identity_at_or_below_median": {
               "estimate": -0.0005691487085843596,
@@ -681,7 +685,9 @@
                 "ci_high": 4.383984633599891
               },
               "sequences": 1254,
-              "families": 36
+              "families": 36,
+              "sequences_in_estimate": 1244,
+              "families_in_estimate": 34
             },
             "zero_dose_identity_above_median": {
               "estimate": -0.0006559360100155682,
@@ -700,7 +706,9 @@
                 "ci_high": 12.289405471511024
               },
               "sequences": 326,
-              "families": 31
+              "families": 31,
+              "sequences_in_estimate": 277,
+              "families_in_estimate": 26
             },
             "incidental_dose": {
               "estimate": -0.003887343683118951,
@@ -719,7 +727,9 @@
                 "ci_high": 3.6366556451231644
               },
               "sequences": 646,
-              "families": 27
+              "families": 27,
+              "sequences_in_estimate": 356,
+              "families_in_estimate": 20
             },
             "eval": {
               "estimate": -0.002816549856340189,
@@ -747,7 +757,9 @@
                 "ci_high": 1.2897711305881454
               },
               "sequences": 1580,
-              "families": 36
+              "families": 36,
+              "sequences_in_estimate": 1569,
+              "families_in_estimate": 34
             },
             "zero_dose_families_with_at_least_5": {
               "estimate": -0.005278374425004874,
@@ -766,7 +778,9 @@
                 "ci_high": 0.946871148954546
               },
               "sequences": 1576,
-              "families": 33
+              "families": 33,
+              "sequences_in_estimate": 1283,
+              "families_in_estimate": 28
             },
             "zero_dose_identity_at_or_below_median": {
               "estimate": -0.0040091985133717395,
@@ -785,7 +799,9 @@
                 "ci_high": 1.1119609916039903
               },
               "sequences": 1254,
-              "families": 36
+              "families": 36,
+              "sequences_in_estimate": 1244,
+              "families_in_estimate": 34
             },
             "zero_dose_identity_above_median": {
               "estimate": -0.013663374109768069,
@@ -804,7 +820,9 @@
                 "ci_high": 1.717788204431163
               },
               "sequences": 326,
-              "families": 31
+              "families": 31,
+              "sequences_in_estimate": 277,
+              "families_in_estimate": 26
             },
             "incidental_dose": {
               "estimate": -0.018259898738990005,
@@ -823,7 +841,9 @@
                 "ci_high": 1.583522926322677
               },
               "sequences": 646,
-              "families": 27
+              "families": 27,
+              "sequences_in_estimate": 356,
+              "families_in_estimate": 20
             },
             "eval": {
               "estimate": -0.012848756391084348,
@@ -1466,7 +1486,9 @@
                 "ci_high": 6.029516169701067
               },
               "sequences": 1580,
-              "families": 36
+              "families": 36,
+              "sequences_in_estimate": 1569,
+              "families_in_estimate": 34
             },
             "zero_dose_families_with_at_least_5": {
               "estimate": -0.00034032350324895023,
@@ -1485,7 +1507,9 @@
                 "ci_high": 6.827027500148099
               },
               "sequences": 1576,
-              "families": 33
+              "families": 33,
+              "sequences_in_estimate": 1283,
+              "families_in_estimate": 28
             },
             "zero_dose_identity_at_or_below_median": {
               "estimate": -0.0005691487085843596,
@@ -1504,7 +1528,9 @@
                 "ci_high": 4.383984633599891
               },
               "sequences": 1254,
-              "families": 36
+              "families": 36,
+              "sequences_in_estimate": 1244,
+              "families_in_estimate": 34
             },
             "zero_dose_identity_above_median": {
               "estimate": -0.0006559360100155682,
@@ -1523,7 +1549,9 @@
                 "ci_high": 12.289405471511024
               },
               "sequences": 326,
-              "families": 31
+              "families": 31,
+              "sequences_in_estimate": 277,
+              "families_in_estimate": 26
             },
             "incidental_dose": {
               "estimate": -0.003887343683118951,
@@ -1542,7 +1570,9 @@
                 "ci_high": 3.6366556451231644
               },
               "sequences": 646,
-              "families": 27
+              "families": 27,
+              "sequences_in_estimate": 356,
+              "families_in_estimate": 20
             },
             "eval": {
               "estimate": -0.002816549856340189,
@@ -1570,7 +1600,9 @@
                 "ci_high": 1.2897711305881454
               },
               "sequences": 1580,
-              "families": 36
+              "families": 36,
+              "sequences_in_estimate": 1569,
+              "families_in_estimate": 34
             },
             "zero_dose_families_with_at_least_5": {
               "estimate": -0.005278374425004874,
@@ -1589,7 +1621,9 @@
                 "ci_high": 0.946871148954546
               },
               "sequences": 1576,
-              "families": 33
+              "families": 33,
+              "sequences_in_estimate": 1283,
+              "families_in_estimate": 28
             },
             "zero_dose_identity_at_or_below_median": {
               "estimate": -0.0040091985133717395,
@@ -1608,7 +1642,9 @@
                 "ci_high": 1.1119609916039903
               },
               "sequences": 1254,
-              "families": 36
+              "families": 36,
+              "sequences_in_estimate": 1244,
+              "families_in_estimate": 34
             },
             "zero_dose_identity_above_median": {
               "estimate": -0.013663374109768069,
@@ -1627,7 +1663,9 @@
                 "ci_high": 1.717788204431163
               },
               "sequences": 326,
-              "families": 31
+              "families": 31,
+              "sequences_in_estimate": 277,
+              "families_in_estimate": 26
             },
             "incidental_dose": {
               "estimate": -0.018259898738990005,
@@ -1646,7 +1684,9 @@
                 "ci_high": 1.583522926322677
               },
               "sequences": 646,
-              "families": 27
+              "families": 27,
+              "sequences_in_estimate": 356,
+              "families_in_estimate": 20
             },
             "eval": {
               "estimate": -0.012848756391084348,
@@ -2289,7 +2329,9 @@
                 "ci_high": 6.029516169701067
               },
               "sequences": 1580,
-              "families": 36
+              "families": 36,
+              "sequences_in_estimate": 1569,
+              "families_in_estimate": 34
             },
             "zero_dose_families_with_at_least_5": {
               "estimate": -0.00034032350324895023,
@@ -2308,7 +2350,9 @@
                 "ci_high": 6.827027500148099
               },
               "sequences": 1576,
-              "families": 33
+              "families": 33,
+              "sequences_in_estimate": 1283,
+              "families_in_estimate": 28
             },
             "zero_dose_identity_at_or_below_median": {
               "estimate": -0.0005691487085843596,
@@ -2327,7 +2371,9 @@
                 "ci_high": 4.383984633599891
               },
               "sequences": 1254,
-              "families": 36
+              "families": 36,
+              "sequences_in_estimate": 1244,
+              "families_in_estimate": 34
             },
             "zero_dose_identity_above_median": {
               "estimate": -0.0006559360100155682,
@@ -2346,7 +2392,9 @@
                 "ci_high": 12.289405471511024
               },
               "sequences": 326,
-              "families": 31
+              "families": 31,
+              "sequences_in_estimate": 277,
+              "families_in_estimate": 26
             },
             "incidental_dose": {
               "estimate": -0.003887343683118951,
@@ -2365,7 +2413,9 @@
                 "ci_high": 3.6366556451231644
               },
               "sequences": 646,
-              "families": 27
+              "families": 27,
+              "sequences_in_estimate": 356,
+              "families_in_estimate": 20
             },
             "eval": {
               "estimate": -0.002816549856340189,
@@ -2393,7 +2443,9 @@
                 "ci_high": 1.2897711305881454
               },
               "sequences": 1580,
-              "families": 36
+              "families": 36,
+              "sequences_in_estimate": 1569,
+              "families_in_estimate": 34
             },
             "zero_dose_families_with_at_least_5": {
               "estimate": -0.005278374425004874,
@@ -2412,7 +2464,9 @@
                 "ci_high": 0.946871148954546
               },
               "sequences": 1576,
-              "families": 33
+              "families": 33,
+              "sequences_in_estimate": 1283,
+              "families_in_estimate": 28
             },
             "zero_dose_identity_at_or_below_median": {
               "estimate": -0.0040091985133717395,
@@ -2431,7 +2485,9 @@
                 "ci_high": 1.1119609916039903
               },
               "sequences": 1254,
-              "families": 36
+              "families": 36,
+              "sequences_in_estimate": 1244,
+              "families_in_estimate": 34
             },
             "zero_dose_identity_above_median": {
               "estimate": -0.013663374109768069,
@@ -2450,7 +2506,9 @@
                 "ci_high": 1.717788204431163
               },
               "sequences": 326,
-              "families": 31
+              "families": 31,
+              "sequences_in_estimate": 277,
+              "families_in_estimate": 26
             },
             "incidental_dose": {
               "estimate": -0.018259898738990005,
@@ -2469,7 +2527,9 @@
                 "ci_high": 1.583522926322677
               },
               "sequences": 646,
-              "families": 27
+              "families": 27,
+              "sequences_in_estimate": 356,
+              "families_in_estimate": 20
             },
             "eval": {
               "estimate": -0.012848756391084348,

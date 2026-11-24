@@ -1,7 +1,7 @@
 {
   "output": "results/40_dose_response_rna_fm.json",
-  "created": "2026-11-21T19:27:48+00:00",
-  "git_commit": "f2581a3ee41e77649ca11e2ce9de04cfcc20c43b",
+  "created": "2026-11-24T21:17:56+00:00",
+  "git_commit": "2e727914bfbf651c9e7878fb9e56e81a439b15ea",
   "git_dirty": false,
   "command": [
     "scripts/40_training_dose_response.py",
@@ -615,6 +615,18 @@
         50,
         40
       ],
+      "alternative_head_fits": {
+        "models": [
+          "rna_fm",
+          "rinalmo_micro",
+          "rinalmo_mega",
+          "rinalmo_giga",
+          "aido_rna_650m",
+          "aido_rna_1.6b",
+          "rna_km",
+          "ernie_rna"
+        ]
+      },
       "head_specialization": {
         "family": "5S_rRNA",
         "top_homologs": 30000,
@@ -882,6 +894,13 @@
           "apc_off"
         ]
       },
+      "alternative_head": {
+        "model": "ernie_rna",
+        "readout": "primary",
+        "same_head_readouts": [
+          "one_pair_per_base"
+        ]
+      },
       "family_spillover": {
         "epochs": [
           1,
@@ -950,6 +969,58 @@
           8
         ],
         "seed": 20261111
+      }
+    },
+    "tables": {
+      "output_dir": "results/tables",
+      "corpus_lengths": {
+        "corpora": [
+          "rna_fm",
+          "rinalmo",
+          "aido_rna",
+          "rna_km",
+          "ernie_rna"
+        ],
+        "log10_bin_width": 0.05
+      },
+      "published_corpus": {
+        "rna_fm": {
+          "sequences": 23735169,
+          "source": "Shen et al. 2024, Fig. 1 (after CD-HIT-EST at 100%)"
+        },
+        "rinalmo": {
+          "sequences": 36000000,
+          "clusters": 17000000,
+          "source": "Penic et al. 2025 (36M sequences; about 17M clusters at 70% identity)"
+        },
+        "aido_rna": {
+          "sequences": 42000000,
+          "source": "GB.RNA-1.6B model card (42 million unique)"
+        },
+        "rna_km": {
+          "sequences": 23000000,
+          "clusters": 8900000,
+          "source": "Gong et al. 2024 (23M 512-nt fragments; 8.9M clusters at 80%)"
+        },
+        "ernie_rna": {
+          "sequences": 20400000,
+          "source": "Yin et al. 2025 (20.4M after CD-HIT-EST at 100%)"
+        }
+      },
+      "hit_identity": {
+        "corpus": "rinalmo",
+        "length_bins": [
+          0,
+          30,
+          40,
+          50,
+          100
+        ],
+        "identity_band": [
+          0.8,
+          0.83
+        ],
+        "high_identity": 0.9
       }
     }
   }
