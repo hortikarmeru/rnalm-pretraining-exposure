@@ -170,7 +170,7 @@ corpora:
     sources: # RNAcentral + Rfam + RefSeq ncRNA from nt (approximation; Ensembl 109 not added)
     rnacentral_release: "22.0"   # Penić et al. 2025 (Nature Communications), data availability
     rfam_release: "14.9"         # confirmed, same source
-    refseq_release: 216          # nt ncRNA stand-in: archived catalog, Mar 2023, first release after Ensembl 109
+    refseq_release: 216          # nt ncRNA stand-in: archived catalog, 9 January 2023, the release current when Ensembl 109 and RNAcentral 22.0 appeared in February 2023
     refseq_prefixes: [NR_, XR_]  # nt ncRNA per the authors
     rfam_fasta_url: https://ftp.ebi.ac.uk/pub/databases/Rfam/14.9/fasta_files/   # one FASTA per family (script 10)
     rfam_dest: rfam/14.9/fasta_files          # under raw_dir
