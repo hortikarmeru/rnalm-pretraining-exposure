@@ -437,8 +437,8 @@ random_seed: 2026   # for everything run from 2026-11-09 on; earlier scripts kee
 
 training_experiment:   # continued masked-LM training of released models with injected homologs (scripts 26-28)
   work_dir: "{processed_dir}/training_experiment"
-  models: [rinalmo_micro, rinalmo_mega, rna_fm, ernie_rna]   # micro is the pilot; rna_fm and ernie_rna repeat the experiment on other pretraining recipes
-  mlm_class: {rinalmo_micro: RiNALMoForMaskedLM, rinalmo_mega: RiNALMoForMaskedLM, rna_fm: RnaFmForMaskedLM, ernie_rna: ErnieRnaForMaskedLM}   # multimolecule classes (scripts 27, 28)
+  models: [rinalmo_micro, rinalmo_mega, rinalmo_giga, rna_fm, ernie_rna]   # micro is the pilot; rna_fm and ernie_rna repeat the experiment on other pretraining recipes
+  mlm_class: {rinalmo_micro: RiNALMoForMaskedLM, rinalmo_mega: RiNALMoForMaskedLM, rinalmo_giga: RiNALMoForMaskedLM, rna_fm: RnaFmForMaskedLM, ernie_rna: ErnieRnaForMaskedLM}   # multimolecule classes (scripts 27, 28)
   baseline_model: rinalmo_micro           # its frozen-head F1 orders families for pairing
   injection_corpus: post_snapshot         # natural 80/80 homologs the models never saw (script 13 hits)
   replay_corpus: rinalmo                  # the models' own corpus (script 11) and its linclust clusters (script 21)
@@ -477,6 +477,7 @@ training_experiment:   # continued masked-LM training of released models with in
     max_attention_cells: 4194304          # batch size x length^2 cap per forward pass (attention memory)
     memory_overrides:                     # mega at 16384 needs 24.5 GB and spills out of the 12 GB GPU; 4096 peaks at 8.3 GB
       rinalmo_mega: {micro_batch_tokens: 4096, max_attention_cells: 1048576}
+      rinalmo_giga: {micro_batch_tokens: 1024, max_attention_cells: 1048576, optimizer_state: host}   # weights and gradients take 9.7 GB; AdamW's moment buffers stay in host memory (script 27)
       rna_fm: {micro_batch_tokens: 8192}
       ernie_rna: {micro_batch_tokens: 8192}
     model_config_overrides:               # passed to from_pretrained: the original RNA-FM (ESM-1b layers) has no dropout; the port defaults to 0.1

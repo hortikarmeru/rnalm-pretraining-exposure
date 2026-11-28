@@ -29,7 +29,7 @@ Work in progress (data collection Nov 2026 – Feb 2027).
 - [x] Masked-letter recovery on seen vs unseen sequences
 - [x] Verbatim span recovery
 - [x] Continued-training experiment with injected homologs: RiNALMo micro and mega, RNA-FM, ERNIE-RNA
-- [ ] Continued-training experiment: RiNALMo giga (cloud GPU)
+- [ ] Continued-training experiment: RiNALMo giga
 - [x] Shape checks, figures and head specialization (scripts 23–25) for RNA-km and ERNIE-RNA
 - [ ] Paper
 

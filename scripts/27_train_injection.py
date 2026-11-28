@@ -27,7 +27,9 @@ at a checkpoint boundary a remainder under half a step joins the step before it.
 run sees the same batches (dropout's random state is not restored).
 
 Optimizer: AdamW (fused), linear warmup to learning_rate, then constant; gradient clipping; bf16
-autocast with TF32 matmuls; SDPA attention. The loss is the cross-entropy summed over masked tokens
+autocast with TF32 matmuls; SDPA attention. With optimizer_state: host in training.memory_overrides (RiNALMo
+giga on a 12 GB GPU), the same AdamW update runs with both moment buffers kept in pinned host memory, so the
+GPU holds the weights and gradients only. The loss is the cross-entropy summed over masked tokens
 and divided by the step's masked-token count, so micro-batches weigh by their masked tokens.
 
 Writes <work_dir>/runs/<model>_<arm>_s<seed>/: epoch_<k>/ (model and tokenizer, loadable by scripts
@@ -184,6 +186,47 @@ class Batcher:
         return torch.from_numpy(ids), torch.from_numpy(attn), torch.from_numpy(labels)
 
 
+class HostStateAdamW:
+    """torch.optim.AdamW's update (eps 1e-8, decoupled weight decay) with the moment buffers m and v in
+    pinned host memory. A parameter's moments are on the GPU only while that parameter is updated."""
+
+    def __init__(self, params, lr, betas, weight_decay, eps=1e-8):
+        self.params = [p for p in params if p.requires_grad]
+        self.lr, (self.b1, self.b2), self.wd, self.eps, self.t = lr, betas, weight_decay, eps, 0
+        self.m = [torch.zeros(p.shape, dtype=p.dtype).pin_memory() for p in self.params]
+        self.v = [torch.zeros(p.shape, dtype=p.dtype).pin_memory() for p in self.params]
+
+    @torch.no_grad()
+    def step(self):
+        self.t += 1
+        bc1, bc2 = 1 - self.b1 ** self.t, 1 - self.b2 ** self.t
+        for p, M, V in zip(self.params, self.m, self.v):
+            g = p.grad
+            if g is None:
+                continue
+            m, v = M.cuda(non_blocking=True), V.cuda(non_blocking=True)
+            p.mul_(1 - self.lr * self.wd)
+            m.lerp_(g, 1 - self.b1)
+            v.mul_(self.b2).addcmul_(g, g, value=1 - self.b2)
+            denom = (v.sqrt() / math.sqrt(bc2)).add_(self.eps)
+            p.addcdiv_(m, denom, value=-self.lr / bc1)
+            M.copy_(m)
+            V.copy_(v)
+
+    def zero_grad(self, set_to_none=True):
+        for p in self.params:
+            p.grad = None
+
+    def state_dict(self):
+        return {"t": self.t, "m": self.m, "v": self.v}
+
+    def load_state_dict(self, state):
+        self.t = state["t"]
+        for name in ("m", "v"):
+            for mine, saved in zip(getattr(self, name), state[name]):
+                mine.copy_(saved)
+
+
 class Steps(torch.utils.data.Dataset):
     """One item = one optimizer step's micro-batches, built in a worker."""
 
@@ -250,9 +293,14 @@ def main():
     special = [tokenizer.pad_token_id, tokenizer.cls_token_id, tokenizer.eos_token_id]
     batcher = Batcher(sources, items, cfg["mask"], max_tokens, special, [vocab[c] for c in "ACGU"],
                       tokenizer.pad_token_id, tokenizer.mask_token_id, seed)
-    opt = torch.optim.AdamW(model.parameters(), lr=cfg["learning_rate"], betas=tuple(cfg["betas"]),
-                            weight_decay=cfg["weight_decay"], fused=True)
-    sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1.0, (s + 1) / cfg["warmup_steps"]))
+    host = cfg.get("optimizer_state") == "host"
+    if host:   # same warmup as the scheduler below, set on the optimizer at each step
+        opt = HostStateAdamW(model.parameters(), cfg["learning_rate"], tuple(cfg["betas"]), cfg["weight_decay"])
+        sched = None
+    else:
+        opt = torch.optim.AdamW(model.parameters(), lr=cfg["learning_rate"], betas=tuple(cfg["betas"]),
+                                weight_decay=cfg["weight_decay"], fused=True)
+        sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1.0, (s + 1) / cfg["warmup_steps"]))
 
     start, tokens_done, elapsed = 0, 0, 0.0
     state_path = run / "state.pt"
@@ -260,7 +308,8 @@ def main():
         st = torch.load(state_path, map_location="cpu", weights_only=False)
         model.load_state_dict(st["model"])
         opt.load_state_dict(st["opt"])
-        sched.load_state_dict(st["sched"])
+        if sched is not None:
+            sched.load_state_dict(st["sched"])
         start, tokens_done, elapsed = st["step"] + 1, st["tokens"], st["seconds"]
         print(f"resumed at step {start}", flush=True)
 
@@ -280,6 +329,10 @@ def main():
     for s, mbs in loader:
         n_masked = sum(int((lab != -100).sum()) for _, _, lab in mbs)
         total = 0.0
+        if host:
+            lr = opt.lr = cfg["learning_rate"] * min(1.0, (s + 1) / cfg["warmup_steps"])
+        else:
+            lr = sched.get_last_lr()[0]
         if n_masked:
             for ids, attn, lab in mbs:
                 ids, attn, lab = ids.cuda(non_blocking=True), attn.cuda(non_blocking=True), lab.cuda(non_blocking=True)
@@ -295,8 +348,8 @@ def main():
             torch.nn.utils.clip_grad_norm_(model.parameters(), cfg["grad_clip"])
             opt.step()
             opt.zero_grad(set_to_none=True)
-        lr = sched.get_last_lr()[0]
-        sched.step()
+        if sched is not None:
+            sched.step()
         if s % 20 == 0 or s == n_steps - 1:
             log.write(f"{s}\t{tokens_done}\t{total:.5f}\t{lr:.3e}\t{time.time() - t0:.1f}\n")
             log.flush()
@@ -312,7 +365,8 @@ def main():
             tokenizer.save_pretrained(out)
             print(f"step {s}: saved {out.name}", flush=True)
         if time.time() - last_state > 1800 or s in save_at:   # resumable state every 30 min (the PC has lost power before)
-            torch.save({"model": model.state_dict(), "opt": opt.state_dict(), "sched": sched.state_dict(), "step": s,
+            torch.save({"model": model.state_dict(), "opt": opt.state_dict(), "sched": sched.state_dict() if sched is not None else None,
+                        "step": s,
                         "tokens": tokens_done, "seconds": time.time() - t0}, state_path.with_suffix(".tmp"))
             state_path.with_suffix(".tmp").replace(state_path)
             last_state = time.time()
