@@ -31,6 +31,7 @@ Work in progress (data collection Nov 2026 – Feb 2027).
 - [x] Continued-training experiment with injected homologs: RiNALMo micro and mega, RNA-FM, ERNIE-RNA
 - [ ] Continued-training experiment: RiNALMo giga
 - [x] Shape checks, figures and head specialization (scripts 23–25) for RNA-km and ERNIE-RNA
+- [x] Figures and tables for the paper (scripts 24, 44 and 47; `results/figures`, `results/tables`)
 - [ ] Paper
 
 ## Installation
@@ -52,7 +53,7 @@ through GenBio's `modelgenerator`).
 ## Pipeline
 
 Scripts in `scripts/` are numbered in run order. Every setting lives in
-`configs/config.yaml`, and every script writes one output plus a `*.meta.json` recording the git
+`configs/config.yaml`, and each script that writes results also writes a `*.meta.json` recording the git
 commit, the full config and package versions.
 
 | Scripts | Step |
@@ -69,13 +70,13 @@ commit, the full config and package versions.
 | `37`–`39` | Supervised probe (L1 logistic regression on every head's contact scores) on the released model and the trained checkpoints |
 | `40` | Dose response of the continued-training effect across checkpoints, next to the observational exposure slope |
 | `41` | ERNIE-RNA after continued training: head chosen again per checkpoint, a threshold-free readout, and how much the attention maps follow the model's pairing prior |
-| `42` | RiNALMo and AIDO.RNA joint size models refitted without the largest families (`42_joint_size_influence.R`) |
+| `42` | RiNALMo and AIDO.RNA joint size models refitted without the largest families (`42_joint_size_influence.py`, which runs `42_joint_size_influence.R`) |
 | `43` | Continued-training experiment with the readout head chosen again at every checkpoint |
-| `44` | Figures for the continued-training experiment, the recovery tests, the corpus lengths and the alternative head |
+| `44` | Figures for the continued-training experiment (design, effect, dose response, ERNIE-RNA pairing prior), the recovery tests, the corpus lengths and the alternative head |
 | `45` | Test sequences of the injected families that are not eval sequences, grouped by whether their family's injection set holds a homolog of them |
 | `46` | Length distribution of every built corpus |
 | `47` | Paper tables (main and supplementary), from committed results |
-| `48` | Main mixed model refitted with each model's alternative head, the head chosen on the high-exposure half of the validation pool (`48_alternative_head_fits.R`) |
+| `48` | Main mixed model refitted with each model's alternative head, the head chosen on the high-exposure half of the validation pool (`48_alternative_head_fits.py`, which runs `48_alternative_head_fits.R`) |
 | `49` | ERNIE-RNA continued-training checkpoints scored with its alternative head (map 10, head 5) |
 
 ## Repository layout
@@ -84,9 +85,9 @@ commit, the full config and package versions.
 configs/              config.yaml: every path, threshold and setting
 data_manifests/       what was downloaded from where (URL, size, MD5)
 scripts/              numbered pipeline steps
-src/rnalm_exposure/   shared code (corpora and dedup, homolog search, readout, metrics, structures, verbatim test)
+src/rnalm_exposure/   shared code (corpora and dedup, homolog search, readout, metrics, structures, pair-balanced estimates, verbatim test, figure style)
 tests/                pytest
-results/              result tables, figures and their *.meta.json
+results/              result files and their *.meta.json; figures/ and tables/ hold the paper figures and tables
 ```
 
 `data/` is not tracked; the download scripts rebuild it from the manifests.

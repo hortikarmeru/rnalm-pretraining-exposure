@@ -5,7 +5,8 @@ Usage: python scripts/45_family_sequences.py   (environment.yml; after script 26
 
 For every test sequence whose Rfam family (script 15) is in the experiment (script 26 assignment) and
 that is not an eval sequence: the number of sequences of its family's set's base injection set
-(work/injected_<set>.fasta, the same for every model) it hits at the project rule (script 13's search
+(work/injected_<set>.fasta; used for every model, while script 26's sets for models with their own data
+drop a few near-duplicates from it) it hits at the project rule (script 13's search
 settings: >= 80% identity over >= 80% of the query), read from script 26's check search
 (work/check_<set>/hits.tsv, every query against that set). zero_dose: no such hit; incidental_dose: one or
 more. For the zero-dose sequences, the best identity to any injected sequence of their set among hits

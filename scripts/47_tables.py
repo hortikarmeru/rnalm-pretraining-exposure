@@ -316,8 +316,7 @@ def table_s1(R, T):
     T.write("table_s1a", "Supplementary Table S1. a, RNA-FM corpus candidates after deduplication by containment.",
             ["Candidate", "Records", "Sequences", "vs published", "Min", "Q1", "Median", "Q3", "Max", "Mean",
              "Under 1,023 nt", "X / I / F"], rows,
-            "Lengths in nt. Published values from the RhoFold+ Supplementary Information (Shen et al., 2024). "
-            "16.0 and 19.0 were counted as the releases after the first five candidates.")
+            "Lengths in nt. Published values from the RhoFold+ Supplementary Information (Shen et al., 2024).")
     rows = []
     for m in ["rna_fm", "rinalmo_micro", "rinalmo_mega", "rinalmo_giga", "aido_rna_650m", "aido_rna_1.6b", "rna_km",
               "ernie_rna", "rna_msm"]:
@@ -647,9 +646,13 @@ def table_s7(R, T):
             "checkpoint. The 21 checkpoints are the released model, the replay-only model at four epochs and models "
             "A and B at both seeds and four epochs.")
     q = defaultdict(list)
+    min_seq = R.config["training_experiment"]["family_spillover"]["min_sequences"]
+    med = R.dose_block(TRAINED[0])["family_spillover"]["median_best_identity_zero_dose"]
+    med_label = ("No alignment to any injected sequence over 80% of length" if med == 0
+                 else f"Best identity to an injected sequence at or below the median ({med:.2f})")
     groups = [("zero_dose", "No injected 80/80 homolog"),
-              ("zero_dose_identity_at_or_below_median", "No alignment to any injected sequence over 80% of length"),
-              ("zero_dose_families_with_at_least_5", "Families with at least 5 such sequences"),
+              ("zero_dose_identity_at_or_below_median", med_label),
+              (f"zero_dose_families_with_at_least_{min_seq}", f"Families with at least {min_seq} such sequences"),
               ("incidental_dose", "With an injected 80/80 homolog (not evaluation sequences)")]
     for m in TRAINED:
         sp = R.dose_block(m)["family_spillover"]["by_epoch"]
