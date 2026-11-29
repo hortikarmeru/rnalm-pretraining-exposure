@@ -11,4 +11,4 @@
 | 19.0 active | 26,945,644 | 23,739,369 | +0.02% | 11 | 253 | 438 | 784 | 347,561 | 634.1 | 18,755,560 | 523 / 5 / 2 |
 | Published (Shen et al., 2024) | about 27 million | 23,735,169 |  | 11 | 253 | 438 | 784 | 347,561 | 634.0 | 18,752,615 | 672 / 11 / 3 |
 
-Lengths in nt. Published values from the RhoFold+ Supplementary Information (Shen et al., 2024). 16.0 and 19.0 were counted as the releases after the first five candidates.
+Lengths in nt. Published values from the RhoFold+ Supplementary Information (Shen et al., 2024).

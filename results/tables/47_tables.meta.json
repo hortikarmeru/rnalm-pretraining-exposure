@@ -1,7 +1,7 @@
 {
   "output": "results/tables/47_tables.json",
-  "created": "2026-11-24T21:18:16+00:00",
-  "git_commit": "2e727914bfbf651c9e7878fb9e56e81a439b15ea",
+  "created": "2026-11-29T00:42:05+00:00",
+  "git_commit": "2185987f9976019195e7fc433cdec31f16074c52",
   "git_dirty": false,
   "command": [
     "scripts/47_tables.py"
@@ -762,12 +762,14 @@
       "models": [
         "rinalmo_micro",
         "rinalmo_mega",
+        "rinalmo_giga",
         "rna_fm",
         "ernie_rna"
       ],
       "mlm_class": {
         "rinalmo_micro": "RiNALMoForMaskedLM",
         "rinalmo_mega": "RiNALMoForMaskedLM",
+        "rinalmo_giga": "RiNALMoForMaskedLM",
         "rna_fm": "RnaFmForMaskedLM",
         "ernie_rna": "ErnieRnaForMaskedLM"
       },
@@ -836,6 +838,11 @@
           "rinalmo_mega": {
             "micro_batch_tokens": 4096,
             "max_attention_cells": 1048576
+          },
+          "rinalmo_giga": {
+            "micro_batch_tokens": 1024,
+            "max_attention_cells": 1048576,
+            "optimizer_state": "host"
           },
           "rna_fm": {
             "micro_batch_tokens": 8192
